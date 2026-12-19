@@ -1,0 +1,13 @@
+{
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.quickSuggestions": {
+            "strings": "on"
+        },
+        "editor.suggest.insertMode": "replace"
+    },
+    "files.associations": {
+        "*.tsx": "typescriptreact",
+        "*.css": "tailwindcss",
+    }
+}
