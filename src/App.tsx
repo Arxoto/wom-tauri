@@ -1,19 +1,78 @@
-import { useState } from 'react';
-import { invoke } from '@tauri-apps/api/core';
+import { useEffect, useState } from 'react';
 import './App.css';
 
-function App() {
+const EDIT_SHORTCUT_KEYS = new Set(['KeyA', 'KeyC', 'KeyV', 'KeyX', 'KeyY', 'KeyZ']);
+
+const is_browser_shortcut = (e: KeyboardEvent) => {
+  if (import.meta.env.DEV && e.key === 'F12') {
+    return false;
+  }
+  if (/^F\d+$/.test(e.key)) return true;
+  // Alt in Windows, Opt in Mac
+  if (e.altKey) return true;
+  // Win in Windows, Meta in Mac
+  if (e.metaKey) return true;
+  if (e.ctrlKey) {
+    if (e.shiftKey) return true;
+    return !EDIT_SHORTCUT_KEYS.has(e.code);
+  }
+  return false;
+};
+
+const set_near_native = () => {
+  // 禁用 Alt 菜单栏与浏览器快捷键，只放行编辑类组合
+  const on_key_down = (e: KeyboardEvent) => {
+    if (e.isComposing) return;
+    if (is_browser_shortcut(e)) e.preventDefault();
+  };
+  window.addEventListener('keydown', on_key_down);
+
+  // 禁用右键菜单
+  const on_ctx_menu = (e: PointerEvent) => e.preventDefault();
+  window.addEventListener('contextmenu', on_ctx_menu);
+
+  const on_mouse_down = (e: MouseEvent) => {
+    if (e.button === 1 || e.button === 3 || e.button === 4) e.preventDefault();
+  };
+  window.addEventListener('mousedown', on_mouse_down);
+  window.addEventListener('auxclick', on_mouse_down);
+
+  const on_drag = (e: Event) => e.preventDefault();
+  window.addEventListener('dragstart', on_drag);
+  window.addEventListener('dragover', on_drag);
+  window.addEventListener('drop', on_drag);
+
+  return () => {
+    window.removeEventListener('keydown', on_key_down);
+    window.removeEventListener('contextmenu', on_ctx_menu);
+    window.removeEventListener('mousedown', on_mouse_down);
+    window.removeEventListener('auxclick', on_mouse_down);
+    window.removeEventListener('dragstart', on_drag);
+    window.removeEventListener('dragover', on_drag);
+    window.removeEventListener('drop', on_drag);
+  };
+};
+
+const App = () => {
+  useEffect(set_near_native);
+  // useEffect(() => {
+  //   // 运行时修改背景色
+  //   document.documentElement.style.setProperty('--color-app-bg', '#0000');
+  // }, []);
+
   const [greetMsg, setGreetMsg] = useState('');
   const [name, setName] = useState('');
 
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke('greet', { name }));
-  }
+  const greet = async () => {
+    setGreetMsg(name);
+  };
 
   return (
     <main className="m-0 flex flex-col justify-center p-10">
-      <h1 className="text-center">Welcome to W</h1>
+      {/* `src-tauri\capabilities\default.json` 字段 "permissions" 增加 "core:window:allow-start-dragging" */}
+      <h1 data-tauri-drag-region className="cursor-grab text-center active:cursor-grabbing">
+        drag this to move Window
+      </h1>
 
       <div className="flex justify-center p-1">
         <img
@@ -46,6 +105,6 @@ function App() {
       <p className="p-5 text-center">{greetMsg}</p>
     </main>
   );
-}
+};
 
 export default App;

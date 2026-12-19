@@ -1,6 +1,9 @@
-# Tauri Template
+# wom-tauri
 
-The template for Tauri.
+```sh
+# 格式化并分析 rust 代码
+cargo fmt && cargo clippy
+```
 
 ## 初始化步骤
 
