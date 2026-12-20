@@ -18,6 +18,24 @@
     background-color: var(--color-app-bg);
   }
 
+  /* scrollbar */
+  ::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: gray;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: darkgray;
+  }
+  ::-webkit-scrollbar-track {
+    border-radius: 4px;
+    background: lightgray;
+  }
+
   /* Panel */
   html {
     margin: 0;

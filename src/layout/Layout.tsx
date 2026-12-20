@@ -24,5 +24,10 @@ export const Elastic = ({ children }: Props) => {
 /** 分割线 高度固定 */
 export const Divider = () => {
   // todo 增加颜色 Guideline
-  return <div className="mt-0.75 mb-1 h-px w-full shrink-0"></div>;
+  return (
+    <div className="my-0.75 w-full shrink-0">
+      <div className="h-px w-full bg-gray-200"></div>
+      <div className="h-px w-full bg-gray-300"></div>
+    </div>
+  );
 };

@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import "./App.css";
+import { Panel } from "./panel/Panel";
 
 const EDIT_SHORTCUT_KEYS = new Set([
   "KeyA",
@@ -60,7 +61,13 @@ const set_near_native = () => {
   };
 };
 
-export const WINDOW_EFFECTS = ["Solid", "Acrylic", "Mica", "Tabbed", "Vibrancy"] as const;
+export const WINDOW_EFFECTS = [
+  "Solid",
+  "Acrylic",
+  "Mica",
+  "Tabbed",
+  "Vibrancy",
+] as const;
 
 export type WindowEffect = (typeof WINDOW_EFFECTS)[number];
 
@@ -93,56 +100,9 @@ const App = () => {
     if (bg) {
       document.documentElement.style.setProperty("--color-app-bg", bg);
     }
-  }, []);
+  });
 
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
-
-  const greet = async () => {
-    setGreetMsg(name);
-  };
-
-  return (
-    <main className="m-0 flex flex-col justify-center p-10">
-      {/* `src-tauri\capabilities\default.json` 字段 "permissions" 增加 "core:window:allow-start-dragging" */}
-      <h1
-        data-tauri-drag-region
-        className="cursor-grab text-center active:cursor-grabbing"
-      >
-        drag this to move Window
-      </h1>
-
-      <div className="flex justify-center p-1">
-        <img
-          src="/w.svg"
-          className="h-30 drop-shadow-md drop-shadow-blue-300 transition hover:drop-shadow-lg hover:drop-shadow-blue-400"
-          alt="W logo"
-        />
-      </div>
-
-      <form
-        className="flex justify-center"
-        onSubmit={(e) => {
-          e.preventDefault();
-          greet();
-        }}
-      >
-        <input
-          id="greet-input"
-          className="mx-4 rounded-lg border border-gray-50 bg-white px-3 py-2 shadow-sm"
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button
-          type="submit"
-          className="cursor-pointer rounded-lg border border-gray-50 bg-white px-3 py-2 shadow-sm hover:shadow-md active:bg-gray-50"
-        >
-          Greet
-        </button>
-      </form>
-      <p className="p-5 text-center">{greetMsg}</p>
-    </main>
-  );
+  return <Panel></Panel>;
 };
 
 export default App;

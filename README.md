@@ -5,6 +5,16 @@
 cargo fmt && cargo clippy
 ```
 
+## 图标来源
+
+- 内置 svg
+  - <https://pictogrammers.com/library/mdil/>
+- vscode 风格化图标
+  - （待实现） <https://github.com/crabnebula-dev/file-icons>
+  - （待实现） <https://github.com/vscode-icons/vscode-icons>
+- 提取应用图标
+  - （待实现） <https://github.com/iohannrabeson/file_icon_provider>
+
 ## 初始化步骤
 
 ```sh
