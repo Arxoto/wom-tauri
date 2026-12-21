@@ -1,4 +1,4 @@
-use tauri::{AppHandle, Result, WebviewUrl, WebviewWindow, window::Color};
+use tauri::{AppHandle, LogicalPosition, Result, WebviewUrl, WebviewWindow, window::Color};
 
 pub const LABEL_MAIN: &str = "main";
 
@@ -93,4 +93,49 @@ pub fn create_main_window(app: &AppHandle, effect: WindowEffect) -> Result<()> {
 
 pub fn create_main_window_common(app: &AppHandle) -> Result<()> {
     create_main_window(app, WindowEffect::Solid)
+}
+
+fn center_window_on_cursor_monitor(window: &WebviewWindow) -> Result<()> {
+    // 鼠标全局坐标 (物理像素)
+    let cursor_pos = window.cursor_position()?;
+
+    // Linux GTK 上传入物理坐标，但是底层的 GDK 是逻辑坐标，不太稳定
+    // let monitor = window.monitor_from_point(cursor_pos.x, cursor_pos.y)?;
+
+    let x = cursor_pos.x;
+    let y = cursor_pos.y;
+    let monitors = window.available_monitors()?;
+    let monitor = monitors.iter().find(|m| {
+        let pos = m.position();
+        let size = m.size();
+        x >= pos.x as f64
+            && y >= pos.y as f64
+            && x < (pos.x + size.width as i32) as f64
+            && y < (pos.y + size.height as i32) as f64
+    });
+
+    // do nothing
+    let Some(monitor) = monitor else {
+        return Ok(());
+    };
+
+    let window_scale = window.scale_factor()?;
+    let window_size = window.outer_size()?;
+    let logical_win_w = window_size.width as f64 / window_scale;
+    let logical_win_h = window_size.height as f64 / window_scale;
+
+    let monitor_scale = monitor.scale_factor();
+    let monitor_pos = monitor.position();
+    let monitor_size = monitor.size();
+    let logical_mon_x = monitor_pos.x as f64 / monitor_scale;
+    let logical_mon_y = monitor_pos.y as f64 / monitor_scale;
+    let logical_mon_w = monitor_size.width as f64 / monitor_scale;
+    let logical_mon_h = monitor_size.height as f64 / monitor_scale;
+
+    let x = logical_mon_x + (logical_mon_w - logical_win_w) / 2.;
+    let y = logical_mon_y + (logical_mon_h - logical_win_h) / 2.;
+
+    window.set_position(LogicalPosition::new(x, y))?;
+
+    Ok(())
 }
