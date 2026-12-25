@@ -82,9 +82,9 @@ export const toWindowEffectDefault = (v: unknown): WindowEffect =>
 
 const EFFECT_BG: Record<WindowEffect, string | undefined> = {
   Solid: undefined,
-  Tabbed: "#0000",
-  Mica: "#0000",
   Acrylic: "#fff9",
+  Mica: "#0000",
+  Tabbed: "#0000",
   Vibrancy: "#0000",
 };
 
