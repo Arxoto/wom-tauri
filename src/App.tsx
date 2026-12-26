@@ -1,6 +1,13 @@
 import { useEffect } from "react";
+import { attachConsole, info } from "@tauri-apps/plugin-log";
 import "./App.css";
 import { Panel } from "./panel/Panel";
+import { async_show_main_window, get_config } from "./command";
+
+// 前端控制台看到后端 rust 打印的日志
+if (import.meta.env.DEV) {
+  void attachConsole();
+}
 
 const EDIT_SHORTCUT_KEYS = new Set([
   "KeyA",
@@ -89,18 +96,34 @@ const EFFECT_BG: Record<WindowEffect, string | undefined> = {
 };
 
 const App = () => {
-  useEffect(set_near_native);
+  useEffect(set_near_native, []);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const effectStr = params.get("effect");
-    console.log("WindowEffect", effectStr);
-    const effect = toWindowEffectDefault(effectStr);
-    const bg = EFFECT_BG[effect];
-    // 运行时修改背景色
-    if (bg) {
-      document.documentElement.style.setProperty("--color-app-bg", bg);
-    }
-  });
+    const show = params.get("show");
+
+    get_config()
+      .then((conf) => {
+        const effectStr = conf.window_effect;
+        const effect = toWindowEffectDefault(effectStr);
+        info(`use windowEffect ${effect}`);
+
+        const bg = EFFECT_BG[effect];
+        // 运行时修改背景色
+        if (bg) {
+          document.documentElement.style.setProperty("--color-app-bg", bg);
+        }
+
+        const fontSize = conf.font_size;
+        if (fontSize) {
+          document.documentElement.style.fontSize = fontSize;
+        }
+      })
+      .then(() => {
+        if (show) {
+          async_show_main_window();
+        }
+      });
+  }, []);
 
   return <Panel></Panel>;
 };

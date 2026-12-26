@@ -50,8 +50,8 @@ export const Body = () => {
   // const ll = [...exampleActions, ...exampleActions, ...exampleActions];
   return (
     <div className="h-full w-full overflow-x-hidden overflow-y-auto">
-      {ll.map((item) => (
-        <Item itemData={item}></Item>
+      {ll.map((item, index) => (
+        <Item key={index} itemData={item}></Item>
       ))}
     </div>
   );

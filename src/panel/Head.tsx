@@ -1,6 +1,22 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const Head = () => {
+  const input_ref = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const handleWindowFocus = () => {
+      const el = input_ref.current;
+      if (!el) return;
+
+      el.focus();
+      el.select();
+    };
+
+    window.addEventListener("focus", handleWindowFocus);
+    return () => {
+      window.removeEventListener("focus", handleWindowFocus);
+    };
+  }, []);
+
   const [inputTag, setInputTag] = useState("");
   const changeInputTag = async (v: string) => {
     if (v) {
@@ -13,6 +29,7 @@ export const Head = () => {
   return (
     <div className="flex w-full flex-row items-center justify-center">
       <input
+        ref={input_ref}
         type="text"
         spellCheck="false"
         autoComplete="off"

@@ -1,4 +1,11 @@
-use tauri::{AppHandle, LogicalPosition, Result, WebviewUrl, WebviewWindow, window::Color};
+use std::str::FromStr;
+
+use tauri::{
+    AppHandle, Manager, PhysicalPosition, Result, WebviewUrl, WebviewWindow, window::Color,
+};
+use tauri_plugin_log::log::debug;
+
+use crate::config::ConfigStat;
 
 pub const LABEL_MAIN: &str = "main";
 
@@ -37,8 +44,17 @@ pub enum WindowEffect {
     // LiquidGlass,
 }
 
-pub fn create_main_window(app: &AppHandle, effect: WindowEffect) -> Result<()> {
-    let url = format!("index.html?effect={}", effect);
+pub fn create_main_window(app: &AppHandle, show: bool) -> Result<()> {
+    let conf_stat = app.state::<ConfigStat>();
+    let (effect, follow_cursor) = conf_stat.with(|conf| {
+        let eff = &conf.window_effect;
+        let eff = WindowEffect::from_str(eff).unwrap_or(WindowEffect::Solid);
+        let follow_cursor = conf.window_follow_cursor;
+        (eff, follow_cursor)
+    });
+
+    // todo effect 自 stat 拿到，并由前端请求后端获得
+    let url = format!("index.html?show={}", show);
     let bg = Color(0, 0, 0, 0);
     let the_builder = WebviewWindow::builder(app, LABEL_MAIN, WebviewUrl::App(url.into()))
         .title("wom")
@@ -53,8 +69,8 @@ pub fn create_main_window(app: &AppHandle, effect: WindowEffect) -> Result<()> {
         .minimizable(false)
         .inner_size(800., 600.);
 
-    // // 窗口创建时始终隐藏，前端准备好后进入统一的显示流程
-    // let the_builder = the_builder.visible(false).focused(false);
+    // 窗口创建时始终隐藏，前端准备好后进入统一的显示流程
+    let the_builder = the_builder.visible(false).focused(false);
 
     // Platform 平台不兼容的特性
     let the_builder = the_builder
@@ -70,6 +86,10 @@ pub fn create_main_window(app: &AppHandle, effect: WindowEffect) -> Result<()> {
         .zoom_hotkeys_enabled(false); // 禁用页面缩放
 
     let window = the_builder.build()?;
+
+    if follow_cursor {
+        center_window_on_cursor_monitor(&window)?;
+    }
 
     match effect {
         WindowEffect::Solid => {}
@@ -91,11 +111,9 @@ pub fn create_main_window(app: &AppHandle, effect: WindowEffect) -> Result<()> {
     Ok(())
 }
 
-pub fn create_main_window_common(app: &AppHandle) -> Result<()> {
-    create_main_window(app, WindowEffect::Solid)
-}
-
 fn center_window_on_cursor_monitor(window: &WebviewWindow) -> Result<()> {
+    debug!("center_window_on_cursor_monitor");
+
     // 鼠标全局坐标 (物理像素)
     let cursor_pos = window.cursor_position()?;
 
@@ -125,17 +143,68 @@ fn center_window_on_cursor_monitor(window: &WebviewWindow) -> Result<()> {
     let logical_win_h = window_size.height as f64 / window_scale;
 
     let monitor_scale = monitor.scale_factor();
-    let monitor_pos = monitor.position();
     let monitor_size = monitor.size();
-    let logical_mon_x = monitor_pos.x as f64 / monitor_scale;
-    let logical_mon_y = monitor_pos.y as f64 / monitor_scale;
     let logical_mon_w = monitor_size.width as f64 / monitor_scale;
     let logical_mon_h = monitor_size.height as f64 / monitor_scale;
 
-    let x = logical_mon_x + (logical_mon_w - logical_win_w) / 2.;
-    let y = logical_mon_y + (logical_mon_h - logical_win_h) / 2.;
+    let phy_offset_x = (logical_mon_w - logical_win_w) / 2. * monitor_scale;
+    let phy_offset_y = (logical_mon_h - logical_win_h) / 2. * monitor_scale;
 
-    window.set_position(LogicalPosition::new(x, y))?;
+    let monitor_pos = monitor.position();
+    let phy_mon_x = monitor_pos.x as f64;
+    let phy_mon_y = monitor_pos.y as f64;
+
+    let x = phy_mon_x + phy_offset_x;
+    let y = phy_mon_y + phy_offset_y;
+
+    window.set_position(PhysicalPosition::new(x, y))?;
 
     Ok(())
+}
+
+#[inline]
+fn get_main_window(app: &AppHandle) -> Option<WebviewWindow> {
+    app.get_webview_window(LABEL_MAIN)
+}
+
+fn show_that_main_window(app: &AppHandle, w: WebviewWindow) -> Result<()> {
+    let conf_stat = app.state::<ConfigStat>();
+    let follow_cursor = conf_stat.with(|conf| conf.window_follow_cursor);
+    if follow_cursor {
+        center_window_on_cursor_monitor(&w)?;
+    }
+
+    // app.emit_to(LABEL_MAIN, "main_shown", ())?;
+
+    // w.unminimize()?;
+    w.show()?;
+    w.set_focus()?;
+    Ok(())
+}
+
+pub fn show_main_window(app: &AppHandle) -> Result<()> {
+    if let Some(w) = get_main_window(app) {
+        show_that_main_window(app, w)?;
+    } else {
+        create_main_window(app, true)?;
+    }
+    Ok(())
+}
+
+pub fn toggle_main_window(app: &AppHandle) -> Result<()> {
+    if let Some(w) = get_main_window(app) {
+        if w.is_visible()? {
+            w.hide()?;
+        } else {
+            show_that_main_window(app, w)?;
+        }
+    } else {
+        create_main_window(app, true)?;
+    }
+    Ok(())
+}
+
+#[tauri::command]
+pub fn show_main_window_cmd(app: tauri::AppHandle) -> Result<()> {
+    show_main_window(&app)
 }

@@ -4,22 +4,21 @@ use tauri::{
     tray::TrayIconBuilder,
 };
 
-use crate::window_util::{LABEL_MAIN, WindowEffect, create_main_window};
+use crate::{
+    global_hotkey::{register_global_shortcut, unregister_global_shortcut},
+    window_util::{LABEL_MAIN, show_main_window},
+};
 
 pub fn create_tray(app: &AppHandle) -> Result<()> {
     #[rustfmt::skip]
     let menu = Menu::with_items(
         app,
         &[
-            &MenuItem::with_id(app, "create_window_Solid", "create_window_Solid", true, None::<&str>)?,
-            #[cfg(target_os = "windows")]
-            &MenuItem::with_id(app, "create_window_Acrylic", "create_window_Acrylic", true, None::<&str>)?,
-            #[cfg(target_os = "windows")]
-            &MenuItem::with_id(app, "create_window_Mica", "create_window_Mica", true, None::<&str>)?,
-            #[cfg(target_os = "windows")]
-            &MenuItem::with_id(app, "create_window_Tabbed", "create_window_Tabbed", true, None::<&str>)?,
+            &MenuItem::with_id(app, "show", "show_Panel", true, None::<&str>)?,
+            &MenuItem::with_id(app, "destory", "destory_Panel", true, None::<&str>)?,
             &PredefinedMenuItem::separator(app)?,
-            &MenuItem::with_id(app, "destory_window", "destory_window", true, None::<&str>)?,
+            &MenuItem::with_id(app, "register", "register Global-HotKey", true, None::<&str>)?,
+            &MenuItem::with_id(app, "unregister", "unregister", true, None::<&str>)?,
             &PredefinedMenuItem::separator(app)?,
             &MenuItem::with_id(app, "quit", "quit", true, None::<&str>)?,
         ],
@@ -29,33 +28,19 @@ pub fn create_tray(app: &AppHandle) -> Result<()> {
         .show_menu_on_left_click(true)
         .menu(&menu)
         .on_menu_event(|app, event| match event.id.as_ref() {
-            "create_window_Solid" => {
-                if app.get_webview_window(LABEL_MAIN).is_none() {
-                    let _ = create_main_window(app, WindowEffect::Solid);
-                }
+            "show" => {
+                let _ = show_main_window(app);
             }
-            #[cfg(target_os = "windows")]
-            "create_window_Acrylic" => {
-                if app.get_webview_window(LABEL_MAIN).is_none() {
-                    let _ = create_main_window(app, WindowEffect::Acrylic);
-                }
-            }
-            #[cfg(target_os = "windows")]
-            "create_window_Mica" => {
-                if app.get_webview_window(LABEL_MAIN).is_none() {
-                    let _ = create_main_window(app, WindowEffect::Mica);
-                }
-            }
-            #[cfg(target_os = "windows")]
-            "create_window_Tabbed" => {
-                if app.get_webview_window(LABEL_MAIN).is_none() {
-                    let _ = create_main_window(app, WindowEffect::Tabbed);
-                }
-            }
-            "destory_window" => {
+            "destory" => {
                 if let Some(w) = app.get_webview_window(LABEL_MAIN) {
                     let _ = w.destroy();
                 }
+            }
+            "register" => {
+                let _ = register_global_shortcut(app);
+            }
+            "unregister" => {
+                let _ = unregister_global_shortcut(app);
             }
             "quit" => {
                 app.exit(0);
