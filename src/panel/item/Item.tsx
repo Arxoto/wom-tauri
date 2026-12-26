@@ -1,3 +1,4 @@
+import { ItemData } from "../../ctx/ctx";
 import {
   getActionIconFn,
   IconMoveEmpty,
@@ -5,14 +6,6 @@ import {
   IconMoveRight,
 } from "./IconAction";
 import { getTypeIconFn, IconError } from "./IconType";
-
-export interface ItemData {
-  innerType: string;
-  name: string;
-  desc: string;
-  actions: readonly string[];
-  actionIndex: number;
-}
 
 export const Item = ({ itemData }: { itemData: ItemData }) => {
   const iconSvg = (getTypeIconFn(itemData.innerType) ?? IconError)();

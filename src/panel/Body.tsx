@@ -1,53 +1,19 @@
-import { Item, ItemData } from "./item/Item";
+import { useContext } from "react";
+import { Item } from "./item/Item";
+import { ItemsStateCtx } from "../ctx/Interaction";
+import { ItemData } from "../ctx/ctx";
 
-const exampleActions: ItemData[] = [
-  {
-    innerType: "Web",
-    name: "gg",
-    desc: "http://example.com",
-    actions: ["Open", "Copy"],
-    actionIndex: 0,
-  },
-  {
-    innerType: "Snip",
-    name: "sss",
-    desc: "qweqweqweqwewwwww =======================================================================",
-    actions: ["Open"],
-    actionIndex: 0,
-  },
-  {
-    innerType: "Scan",
-    name: "请问请问",
-    desc: "dddddddddddddd",
-    actions: ["Open", "Reveal", "Copy"],
-    actionIndex: 1,
-  },
-  {
-    innerType: "Scan",
-    name: "qqqqq",
-    desc: "阿松大阿松大阿松大",
-    actions: ["Open", "Reveal", "Copy"],
-    actionIndex: 2,
-  },
-  {
-    innerType: "??",
-    name: "zzzzzzzzzzzzzzzzz",
-    desc: "xxxxxxxxxxx",
-    actions: ["??"],
-    actionIndex: 0,
-  },
-  {
-    innerType: "??",
-    name: "zzzzzzzzzzzzzzzzz",
-    desc: "xxxxxxxxxxx ---------------------------------------------------------------------------------",
-    actions: ["======"],
-    actionIndex: 0,
-  },
-];
+const EMPTY_LIST: ItemData[] = [];
 
+/**
+ * item list 只会有两种操作
+ * - append - key 使用 index 安全
+ * - 重新赋值 - 因为 Item 仅用来做展示，无 state/effect/ref ，因此同样安全
+ */
 export const Body = () => {
-  const ll = exampleActions;
-  // const ll = [...exampleActions, ...exampleActions, ...exampleActions];
+  const itemsState = useContext(ItemsStateCtx);
+  const ll = itemsState.searched?.searchResult.list ?? EMPTY_LIST;
+
   return (
     <div className="h-full w-full overflow-x-hidden overflow-y-auto">
       {ll.map((item, index) => (
