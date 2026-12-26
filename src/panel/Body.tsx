@@ -12,12 +12,13 @@ const EMPTY_LIST: ItemData[] = [];
  */
 export const Body = () => {
   const itemsState = useContext(ItemsStateCtx);
+  const selection = itemsState.selection;
   const ll = itemsState.searched?.searchResult.list ?? EMPTY_LIST;
 
   return (
     <div className="h-full w-full overflow-x-hidden overflow-y-auto">
       {ll.map((item, index) => (
-        <Item key={index} itemData={item}></Item>
+        <Item key={index} selected={index === selection} itemData={item}></Item>
       ))}
     </div>
   );

@@ -90,7 +90,18 @@ export const nearNativeSetup = () => {
 
 // #region theme
 
-export const WINDOW_EFFECTS = [
+/** config theme */
+const THEMES = ["light", "dark", "system"] as const;
+
+type Theme = (typeof THEMES)[number];
+
+const isTheme = (v: string): v is Theme =>
+  (THEMES as readonly string[]).includes(v);
+
+const toThemeDefault = (v: string): Theme => (isTheme(v) ? v : "system");
+
+/** config windowEffect */
+const WINDOW_EFFECTS = [
   "Solid",
   "Acrylic",
   "Mica",
@@ -98,15 +109,15 @@ export const WINDOW_EFFECTS = [
   "Vibrancy",
 ] as const;
 
-export type WindowEffect = (typeof WINDOW_EFFECTS)[number];
+type WindowEffect = (typeof WINDOW_EFFECTS)[number];
 
-export const isWindowEffect = (v: unknown): v is WindowEffect =>
+const isWindowEffect = (v: unknown): v is WindowEffect =>
   (WINDOW_EFFECTS as readonly unknown[]).includes(v);
 
-export const toWindowEffect = (v: unknown): WindowEffect | undefined =>
+const toWindowEffect = (v: unknown): WindowEffect | undefined =>
   isWindowEffect(v) ? v : undefined;
 
-export const toWindowEffectDefault = (v: unknown): WindowEffect =>
+const toWindowEffectDefault = (v: unknown): WindowEffect =>
   toWindowEffect(v) ?? "Solid";
 
 const EFFECT_BG: Record<WindowEffect, string | undefined> = {
@@ -123,14 +134,22 @@ export const themeSetup = () => {
 
   getConfig()
     .then((conf) => {
+      const themeStr = conf.theme;
+      const theme = toThemeDefault(themeStr);
       const effectStr = conf.windowEffect;
       const effect = toWindowEffectDefault(effectStr);
-      info(`use windowEffect ${effect}`);
+      info(`use theme ${theme}, effect ${effect}`);
+
+      const root = document.documentElement;
+      root.classList.remove("light", "dark", "system");
+      root.classList.add(theme);
 
       const bg = EFFECT_BG[effect];
-      // 运行时修改背景色
       if (bg) {
-        document.documentElement.style.setProperty("--color-app-bg", bg);
+        document.documentElement.style.setProperty("--w-effect-bg", bg);
+        root.classList.add("w-effect");
+      } else {
+        root.classList.remove("w-effect");
       }
 
       const fontSize = conf.fontSize;

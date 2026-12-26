@@ -47,7 +47,7 @@ pub enum WindowEffect {
 pub fn create_main_window(app: &AppHandle, show: bool) -> Result<()> {
     let conf_stat = app.state::<ConfigStat>();
     let (effect, follow_cursor) = conf_stat.with(|conf| {
-        let eff = &conf.window_effect;
+        let eff = &conf.frontend.window_effect;
         let eff = WindowEffect::from_str(eff).unwrap_or(WindowEffect::Solid);
         let follow_cursor = conf.window_follow_cursor;
         (eff, follow_cursor)

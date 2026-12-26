@@ -7,7 +7,12 @@ import {
 } from "./IconAction";
 import { getTypeIconFn, IconError } from "./IconType";
 
-export const Item = ({ itemData }: { itemData: ItemData }) => {
+interface Props {
+  selected: boolean;
+  itemData: ItemData;
+}
+
+export const Item = ({ selected, itemData }: Props) => {
   const iconSvg = (getTypeIconFn(itemData.innerType) ?? IconError)();
 
   const actionL = itemData.actionIndex > 0 ? IconMoveLeft() : IconMoveEmpty();
@@ -19,7 +24,10 @@ export const Item = ({ itemData }: { itemData: ItemData }) => {
   const actionEle = getActionIconFn(actionName)?.() ?? actionName;
 
   return (
-    <div className="relative flex w-full flex-row items-center justify-center px-2 pb-0.5">
+    <div
+      data-highlight={selected || undefined}
+      className="relative flex w-full flex-row items-center justify-center px-2 pb-0.5 data-highlight:bg-amber-400"
+    >
       <div className="mr-2 shrink-0">{iconSvg}</div>
       {/* min-w-0 允许压缩的比内容小 */}
       <div className="min-w-0 grow mask-r-from-[calc(100%-1.5em)]">

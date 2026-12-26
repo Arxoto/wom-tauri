@@ -1,8 +1,61 @@
 @import "tailwindcss";
 
+/* 管理原生 UI 配色 */
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root.light {
+    color-scheme: light;
+  }
+  :root.dark {
+    color-scheme: dark;
+  }
+  :root.system {
+    color-scheme: light dark;
+  }
+}
+
+/* 语义化配色 */
 @theme {
-  --color-app-fg: #0f0f0f;
-  --color-app-bg: #f6f6f6;
+  --color-app-bg: var(--current-app-bg);
+  --color-app-fg: var(--current-app-fg);
+}
+
+@layer base {
+  :root {
+    --w-effect-bg: #0000;
+    --user-light-bg: #f6f6f6;
+    --user-light-fg: #0f0f0f;
+    --user-dark-bg: #1a1a1a;
+    --user-dark-fg: #f0f0f0;
+  }
+
+  :root {
+    --current-app-bg: var(--user-light-bg);
+    --current-app-fg: var(--user-light-fg);
+  }
+  :root.light {
+    --current-app-bg: var(--user-light-bg);
+    --current-app-fg: var(--user-light-fg);
+  }
+  :root.dark {
+    --current-app-bg: var(--user-dark-bg);
+    --current-app-fg: var(--user-dark-fg);
+  }
+  :root.system {
+    --current-app-bg: var(--user-light-bg);
+    --current-app-fg: var(--user-light-fg);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root.system {
+      --current-app-bg: var(--user-dark-bg);
+      --current-app-fg: var(--user-dark-fg);
+    }
+  }
+  :root.w-effect {
+    --current-app-bg: var(--w-effect-bg);
+  }
 }
 
 @layer base {

@@ -74,8 +74,8 @@ export const ITEMS_STATE_DEFAULT: ItemsState = {
   searched: {
     inputKey: "",
     searchResult: {
-      list: exampleActions,
-      // list: [...exampleActions, ...exampleActions, ...exampleActions]
+      // list: exampleActions,
+      list: [...exampleActions, ...exampleActions, ...exampleActions],
     },
   },
   selection: 0,

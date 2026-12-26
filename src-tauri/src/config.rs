@@ -15,8 +15,21 @@ pub const fn get_version() -> &'static str {
 }
 
 /// 需要传给前端，因此序列化用小驼峰
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[derive(Debug, Default, Clone, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
+pub struct FrontendConfig {
+    /// 枚举值 `light / dark / system` 详见 `App.css`
+    #[serde(default)]
+    pub theme: String,
+    /// 枚举值 [`crate::window_util::WindowEffect`]
+    #[serde(default)]
+    pub window_effect: String,
+    /// 符合 css 格式
+    #[serde(default)]
+    pub font_size: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 pub struct Config {
     /// 不允许缺省
     version: String,
@@ -32,10 +45,9 @@ pub struct Config {
     #[serde(default)]
     pub window_follow_cursor: bool,
 
+    /// 前端需要用到的配置
     #[serde(default)]
-    pub window_effect: String,
-    #[serde(default)]
-    pub font_size: Option<String>,
+    pub frontend: FrontendConfig,
 }
 
 impl Default for Config {
@@ -46,8 +58,7 @@ impl Default for Config {
             field_split_tag: Default::default(),
             param_placeholder_tag: Default::default(),
             window_follow_cursor: true,
-            window_effect: Default::default(),
-            font_size: None,
+            frontend: Default::default(),
         }
     }
 }
@@ -82,7 +93,7 @@ impl ConfigStat {
 }
 
 #[tauri::command]
-pub fn get_config(app: AppHandle) -> Config {
+pub fn get_config(app: AppHandle) -> FrontendConfig {
     let conf_stat = app.state::<ConfigStat>();
-    conf_stat.with(|conf| conf.clone())
+    conf_stat.with(|conf| conf.frontend.clone())
 }
