@@ -2,46 +2,46 @@ import { Item, ItemData } from "./item/Item";
 
 const exampleActions: ItemData[] = [
   {
-    inner_type: "Web",
+    innerType: "Web",
     name: "gg",
     desc: "http://example.com",
     actions: ["Open", "Copy"],
-    action_index: 0,
+    actionIndex: 0,
   },
   {
-    inner_type: "Snip",
+    innerType: "Snip",
     name: "sss",
     desc: "qweqweqweqwewwwww =======================================================================",
     actions: ["Open"],
-    action_index: 0,
+    actionIndex: 0,
   },
   {
-    inner_type: "Scan",
+    innerType: "Scan",
     name: "请问请问",
     desc: "dddddddddddddd",
     actions: ["Open", "Reveal", "Copy"],
-    action_index: 1,
+    actionIndex: 1,
   },
   {
-    inner_type: "Scan",
+    innerType: "Scan",
     name: "qqqqq",
     desc: "阿松大阿松大阿松大",
     actions: ["Open", "Reveal", "Copy"],
-    action_index: 2,
+    actionIndex: 2,
   },
   {
-    inner_type: "??",
+    innerType: "??",
     name: "zzzzzzzzzzzzzzzzz",
     desc: "xxxxxxxxxxx",
     actions: ["??"],
-    action_index: 0,
+    actionIndex: 0,
   },
   {
-    inner_type: "??",
+    innerType: "??",
     name: "zzzzzzzzzzzzzzzzz",
     desc: "xxxxxxxxxxx ---------------------------------------------------------------------------------",
     actions: ["======"],
-    action_index: 0,
+    actionIndex: 0,
   },
 ];
 

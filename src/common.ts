@@ -123,7 +123,7 @@ export const themeSetup = () => {
 
   getConfig()
     .then((conf) => {
-      const effectStr = conf.window_effect;
+      const effectStr = conf.windowEffect;
       const effect = toWindowEffectDefault(effectStr);
       info(`use windowEffect ${effect}`);
 
@@ -133,7 +133,7 @@ export const themeSetup = () => {
         document.documentElement.style.setProperty("--color-app-bg", bg);
       }
 
-      const fontSize = conf.font_size;
+      const fontSize = conf.fontSize;
       if (fontSize) {
         document.documentElement.style.fontSize = fontSize;
       }

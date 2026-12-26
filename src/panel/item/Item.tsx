@@ -7,22 +7,22 @@ import {
 import { getTypeIconFn, IconError } from "./IconType";
 
 export interface ItemData {
-  inner_type: string;
+  innerType: string;
   name: string;
   desc: string;
   actions: readonly string[];
-  action_index: number;
+  actionIndex: number;
 }
 
 export const Item = ({ itemData }: { itemData: ItemData }) => {
-  const iconSvg = (getTypeIconFn(itemData.inner_type) ?? IconError)();
+  const iconSvg = (getTypeIconFn(itemData.innerType) ?? IconError)();
 
-  const actionL = itemData.action_index > 0 ? IconMoveLeft() : IconMoveEmpty();
+  const actionL = itemData.actionIndex > 0 ? IconMoveLeft() : IconMoveEmpty();
   const actionR =
-    itemData.action_index < itemData.actions.length - 1
+    itemData.actionIndex < itemData.actions.length - 1
       ? IconMoveRight()
       : IconMoveEmpty();
-  const actionName = itemData.actions[itemData.action_index];
+  const actionName = itemData.actions[itemData.actionIndex];
   const actionEle = getActionIconFn(actionName)?.() ?? actionName;
 
   return (

@@ -14,7 +14,9 @@ pub const fn get_version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }
 
+/// 需要传给前端，因此序列化用小驼峰
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Config {
     /// 不允许缺省
     version: String,
