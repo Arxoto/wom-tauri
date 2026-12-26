@@ -54,4 +54,4 @@ const TYPE_ICON: Record<string, (() => React.JSX.Element) | undefined> = {
   Scan: IconScan,
 };
 
-export const getTypeIconFn = (inner_type: string) => TYPE_ICON[inner_type];
+export const getTypeIconFn = (innerType: string) => TYPE_ICON[innerType];

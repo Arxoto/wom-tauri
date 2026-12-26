@@ -46,7 +46,7 @@ const ACTION_ICON: Record<string, (() => React.JSX.Element) | undefined> = {
   Copy: IconCopy,
 };
 
-export const getActionIconFn = (inner_type: string) => ACTION_ICON[inner_type];
+export const getActionIconFn = (innerType: string) => ACTION_ICON[innerType];
 
 
 const IconSvgMove = ({ children }: Props) => (

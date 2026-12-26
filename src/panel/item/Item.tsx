@@ -3,8 +3,8 @@ import {
   IconMoveEmpty,
   IconMoveLeft,
   IconMoveRight,
-} from "./icon_action";
-import { getTypeIconFn, IconError } from "./icon_type";
+} from "./IconAction";
+import { getTypeIconFn, IconError } from "./IconType";
 
 export interface ItemData {
   inner_type: string;

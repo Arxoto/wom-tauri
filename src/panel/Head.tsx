@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 
 export const Head = () => {
-  const input_ref = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const handleWindowFocus = () => {
-      const el = input_ref.current;
+      const el = inputRef.current;
       if (!el) return;
-
-      el.focus();
-      el.select();
+      
+      requestAnimationFrame(() => {
+        el.focus();
+        el.select();
+      });
     };
 
     window.addEventListener("focus", handleWindowFocus);
@@ -29,7 +31,7 @@ export const Head = () => {
   return (
     <div className="flex w-full flex-row items-center justify-center">
       <input
-        ref={input_ref}
+        ref={inputRef}
         type="text"
         spellCheck="false"
         autoComplete="off"

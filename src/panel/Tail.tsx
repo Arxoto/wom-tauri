@@ -1,4 +1,4 @@
-import { IconDown, IconLeft, IconRight, IconUp } from "./icon_hint";
+import { IconDown, IconLeft, IconRight, IconUp } from "./IconHint";
 
 export const Tail = () => {
   const triggerMsg = "复制路径";
