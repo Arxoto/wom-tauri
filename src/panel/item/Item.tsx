@@ -1,3 +1,4 @@
+import React from "react";
 import { ItemData } from "../../ctx/ctx";
 import {
   getActionIconFn,
@@ -12,7 +13,10 @@ interface Props {
   itemData: ItemData;
 }
 
-export const Item = ({ selected, itemData }: Props) => {
+/**
+ * 使用 react-devtools 验证过，不加 `React.memo` 在切换选中时会导致整个 ItemList 重新执行 render
+ */
+export const Item = React.memo(({ selected, itemData }: Props) => {
   const iconSvg = (getTypeIconFn(itemData.innerType) ?? IconError)();
 
   const actionL = itemData.actionIndex > 0 ? IconMoveLeft() : IconMoveEmpty();
@@ -46,4 +50,4 @@ export const Item = ({ selected, itemData }: Props) => {
       <div className="absolute bottom-0 left-0 h-px w-full bg-linear-to-r from-gray-200/50 via-transparent to-gray-200/50"></div>
     </div>
   );
-};
+});

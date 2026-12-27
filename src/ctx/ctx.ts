@@ -1,11 +1,5 @@
 import { Dispatch, SetStateAction } from "react";
 
-/**
- * 性能优化
- * - 选中的 item 和 action 作为状态单独提取出来，这样状态改变时不会导致整个 Item 列表重新执行 render
- * - Item 组件用 React.memo 封装，避免没有改变的 item 重新执行 render
- * - 依赖 items 的派生变量用 useMemo 封装
- */
 export interface ItemData {
   innerType: string;
   name: string;

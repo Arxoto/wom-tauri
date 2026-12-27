@@ -31,15 +31,21 @@ export const ItemsInteraction = ({ children }: Props) => {
     switch (event.key) {
       case "ArrowUp":
         selectPrevItem(setItemsState);
+        // 防止触发滚动轴上下移动
+        event.preventDefault();
         break;
       case "ArrowDown":
         selectNextItem(setItemsState);
+        // 防止触发滚动轴上下移动
+        event.preventDefault();
         break;
       case "ArrowLeft":
         selectPrevAction(setItemsState);
+        // 允许同时切换 input 光标
         break;
       case "ArrowRight":
         selectNextAction(setItemsState);
+        // 允许同时切换 input 光标
         break;
       case "Enter":
         // todo
