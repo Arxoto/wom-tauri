@@ -4,7 +4,7 @@ interface Props {
 
 const IconSvgAction = ({ children }: Props) => (
   <svg
-    className="inline-block size-7"
+    className="inline-block size-7 fill-current"
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
   >
@@ -51,7 +51,7 @@ export const getActionIconFn = (innerType: string) => ACTION_ICON[innerType];
 
 const IconSvgMove = ({ children }: Props) => (
   <svg
-    className="inline-block size-6"
+    className="inline-block size-6 fill-current"
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
   >

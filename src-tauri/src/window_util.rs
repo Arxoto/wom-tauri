@@ -44,16 +44,35 @@ pub enum WindowEffect {
     // LiquidGlass,
 }
 
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    strum::EnumIter,
+    strum::EnumString,
+    strum::Display,
+    strum::AsRefStr,
+    strum::IntoStaticStr,
+)]
+pub enum Theme {
+    Light,
+    Dark,
+    System,
+}
+
 pub fn create_main_window(app: &AppHandle, show: bool) -> Result<()> {
     let conf_stat = app.state::<ConfigStat>();
-    let (effect, follow_cursor) = conf_stat.with(|conf| {
+    let (effect, theme, follow_cursor) = conf_stat.with(|conf| {
         let eff = &conf.frontend.window_effect;
         let eff = WindowEffect::from_str(eff).unwrap_or(WindowEffect::Solid);
+        let theme = &conf.frontend.theme;
+        let theme = Theme::from_str(theme).unwrap_or(Theme::System);
         let follow_cursor = conf.window_follow_cursor;
-        (eff, follow_cursor)
+        (eff, theme, follow_cursor)
     });
 
-    // todo effect 自 stat 拿到，并由前端请求后端获得
     let url = format!("index.html?show={}", show);
     let bg = Color(0, 0, 0, 0);
     let the_builder = WebviewWindow::builder(app, LABEL_MAIN, WebviewUrl::App(url.into()))
@@ -91,20 +110,26 @@ pub fn create_main_window(app: &AppHandle, show: bool) -> Result<()> {
         center_window_on_cursor_monitor(&window)?;
     }
 
+    let dark = match theme {
+        Theme::Light => Some(false),
+        Theme::Dark => Some(true),
+        Theme::System => None,
+    };
+
     match effect {
         WindowEffect::Solid => {}
         #[cfg(target_os = "windows")]
         WindowEffect::Acrylic => {
-            // 实测在较新版本的 Win11 上颜色参数无效果
+            // 实测在较新版本的 Win11 上颜色参数无效果，跟随系统主题
             let _ = window_vibrancy::apply_acrylic(window, None);
         }
         #[cfg(target_os = "windows")]
         WindowEffect::Mica => {
-            let _ = window_vibrancy::apply_mica(window, Some(false));
+            let _ = window_vibrancy::apply_mica(window, dark);
         }
         #[cfg(target_os = "windows")]
         WindowEffect::Tabbed => {
-            let _ = window_vibrancy::apply_tabbed(window, Some(false));
+            let _ = window_vibrancy::apply_tabbed(window, dark);
         }
     }
 

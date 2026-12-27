@@ -18,7 +18,7 @@ pub const fn get_version() -> &'static str {
 #[derive(Debug, Default, Clone, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FrontendConfig {
-    /// 枚举值 `light / dark / system` 详见 `App.css`
+    /// 枚举值 [`crate::window_util::Theme`]
     #[serde(default)]
     pub theme: String,
     /// 枚举值 [`crate::window_util::WindowEffect`]

@@ -38,7 +38,7 @@ export const Head = () => {
         autoCorrect="off"
         autoCapitalize="off"
         // input outline 激活时无边框
-        className="ml-4 h-12 grow rounded-lg border border-gray-200 bg-white/20 px-2 text-3xl outline-none"
+        className="ml-4 h-12 grow rounded-lg border border-line-l bg-major-l/20 px-2 text-3xl outline-none"
         onChange={(e) => changeInputTag(e.currentTarget.value)}
       ></input>
       {inputTag && <div className="pl-4 text-3xl font-bold">{inputTag}</div>}

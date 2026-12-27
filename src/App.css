@@ -18,43 +18,77 @@
 
 /* 语义化配色 */
 @theme {
-  --color-app-bg: var(--current-app-bg);
-  --color-app-fg: var(--current-app-fg);
+  --color-major-l: var(--current-major-l);
+  --color-minor-l: var(--current-minor-l);
+  --color-major-d: var(--current-major-d);
+  --color-minor-d: var(--current-minor-d);
+  --color-line-l: var(--current-line-l);
+  --color-line-d: var(--current-line-d);
+  --color-drag-tip: var(--current-drag-tip);
+  --color-highlight-bg: var(--current-highlight-bg);
 }
 
 @layer base {
   :root {
-    --w-effect-bg: #0000;
-    --user-light-bg: #f6f6f6;
-    --user-light-fg: #0f0f0f;
-    --user-dark-bg: #1a1a1a;
-    --user-dark-fg: #f0f0f0;
+    --userl-major-l: #f9f9f9;
+    --userl-minor-l: #f6f6f6;
+    --userl-major-d: #0f0f0f;
+    --userl-minor-d: #6a7282;
+    --userl-line-l: #e5e7eb;
+    --userl-line-d: #d1d5dc;
+    --userl-drag-tip: #fee685;
+    --userl-highlight-bg: #ffb900;
+
+    --userd-major-l: #1a1a1a;
+    --userd-minor-l: #606060;
+    --userd-major-d: #8d8d8d;
+    --userd-minor-d: #555a63;
+    --userd-line-l: #272729;
+    --userd-line-d: #303135;
+    --userd-drag-tip: #1c3625;
+    --userd-highlight-bg: #ffb900;
   }
 
   :root {
-    --current-app-bg: var(--user-light-bg);
-    --current-app-fg: var(--user-light-fg);
-  }
-  :root.light {
-    --current-app-bg: var(--user-light-bg);
-    --current-app-fg: var(--user-light-fg);
+    --current-major-l: var(--userl-major-l);
+    --current-minor-l: var(--userl-minor-l);
+    --current-major-d: var(--userl-major-d);
+    --current-minor-d: var(--userl-minor-d);
+    --current-line-l: var(--userl-line-l);
+    --current-line-d: var(--userl-line-d);
+    --current-drag-tip: var(--userl-drag-tip);
+    --current-highlight-bg: var(--userl-highlight-bg);
   }
   :root.dark {
-    --current-app-bg: var(--user-dark-bg);
-    --current-app-fg: var(--user-dark-fg);
+    --current-major-l: var(--userd-major-l);
+    --current-minor-l: var(--userd-minor-l);
+    --current-major-d: var(--userd-major-d);
+    --current-minor-d: var(--userd-minor-d);
+    --current-line-l: var(--userd-line-l);
+    --current-line-d: var(--userd-line-d);
+    --current-drag-tip: var(--userd-drag-tip);
+    --current-highlight-bg: var(--userd-highlight-bg);
   }
-  :root.system {
-    --current-app-bg: var(--user-light-bg);
-    --current-app-fg: var(--user-light-fg);
+  :root.w-effect {
+    --current-minor-l: #0000;
+  }
+  :root.w-eff-acrylic {
+    --current-minor-l: #fff9;
   }
   @media (prefers-color-scheme: dark) {
     :root.system {
-      --current-app-bg: var(--user-dark-bg);
-      --current-app-fg: var(--user-dark-fg);
+      --current-major-l: var(--userd-major-l);
+      --current-minor-l: var(--userd-minor-l);
+      --current-major-d: var(--userd-major-d);
+      --current-minor-d: var(--userd-minor-d);
+      --current-line-l: var(--userd-line-l);
+      --current-line-d: var(--userd-line-d);
+      --current-drag-tip: var(--userd-drag-tip);
+      --current-highlight-bg: var(--userd-highlight-bg);
     }
-  }
-  :root.w-effect {
-    --current-app-bg: var(--w-effect-bg);
+    :root.w-eff-acrylic {
+      --current-minor-l: #0009;
+    }
   }
 }
 
@@ -67,8 +101,8 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    color: var(--color-app-fg);
-    background-color: var(--color-app-bg);
+    color: var(--color-major-d);
+    background-color: var(--color-minor-l);
   }
 
   /* scrollbar */
@@ -79,14 +113,14 @@
   }
   ::-webkit-scrollbar-thumb {
     border-radius: 4px;
-    background: gray;
+    background: var(--current-minor-d);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: darkgray;
+    background: var(--current-major-d);
   }
   ::-webkit-scrollbar-track {
     border-radius: 4px;
-    background: lightgray;
+    background: var(--current-line-d);
   }
 
   /* Panel */

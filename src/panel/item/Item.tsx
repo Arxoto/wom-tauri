@@ -46,7 +46,7 @@ export const Item = React.memo(({ selected, itemData }: Props) => {
     <div
       ref={itemRef}
       data-highlight={selected || undefined}
-      className="relative flex w-full flex-row items-center justify-center px-2 pb-0.5 data-highlight:bg-amber-400"
+      className="relative flex w-full flex-row items-center justify-center px-2 pb-0.5 data-highlight:bg-highlight-bg"
     >
       <div className="mr-2 shrink-0">{iconSvg}</div>
       {/* min-w-0 允许压缩的比内容小 */}
@@ -54,7 +54,7 @@ export const Item = React.memo(({ selected, itemData }: Props) => {
         <div className="overflow-hidden text-xl leading-snug whitespace-nowrap">
           {itemData.name}
         </div>
-        <div className="overflow-hidden text-base leading-tight whitespace-nowrap text-gray-500">
+        <div className="overflow-hidden text-base leading-tight whitespace-nowrap text-minor-d">
           {itemData.desc}
         </div>
       </div>
@@ -63,7 +63,7 @@ export const Item = React.memo(({ selected, itemData }: Props) => {
         {actionEle}
         {actionR}
       </div>
-      <div className="absolute bottom-0 left-0 h-px w-full bg-linear-to-r from-gray-200/50 via-transparent to-gray-200/50"></div>
+      <div className="absolute bottom-0 left-0 h-px w-full bg-linear-to-r from-line-d/50 via-transparent to-line-d/50"></div>
     </div>
   );
 });

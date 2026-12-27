@@ -5,9 +5,9 @@ export const Drag = () => {
       data-tauri-drag-region="deep"
       className="m-px flex cursor-grab flex-row items-center justify-center gap-0.5 active:cursor-grabbing"
     >
-      <span className="h-1 w-1 rounded-[50%] bg-gray-200"></span>
-      <span className="h-2 w-2 rounded-[50%] bg-gray-200"></span>
-      <span className="h-1.5 w-1.5 rounded-[50%] bg-gray-200"></span>
+      <span className="h-1 w-1 rounded-[50%] bg-drag-tip"></span>
+      <span className="h-2 w-2 rounded-[50%] bg-drag-tip"></span>
+      <span className="h-1.5 w-1.5 rounded-[50%] bg-drag-tip"></span>
     </div>
   );
 };

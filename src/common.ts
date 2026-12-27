@@ -91,14 +91,14 @@ export const nearNativeSetup = () => {
 // #region theme
 
 /** config theme */
-const THEMES = ["light", "dark", "system"] as const;
+const THEMES = ["Light", "Dark", "System"] as const;
 
 type Theme = (typeof THEMES)[number];
 
 const isTheme = (v: string): v is Theme =>
   (THEMES as readonly string[]).includes(v);
 
-const toThemeDefault = (v: string): Theme => (isTheme(v) ? v : "system");
+const toThemeDefault = (v: string): Theme => (isTheme(v) ? v : "System");
 
 /** config windowEffect */
 const WINDOW_EFFECTS = [
@@ -120,12 +120,16 @@ const toWindowEffect = (v: unknown): WindowEffect | undefined =>
 const toWindowEffectDefault = (v: unknown): WindowEffect =>
   toWindowEffect(v) ?? "Solid";
 
-const EFFECT_BG: Record<WindowEffect, string | undefined> = {
+const CSS_EFF = ["w-eff-acrylic", "w-effect"] as const;
+
+type CssEff = (typeof CSS_EFF)[number];
+
+const CSS_CLASS_MAP: Record<WindowEffect, CssEff | undefined> = {
   Solid: undefined,
-  Acrylic: "#fff9",
-  Mica: "#0000",
-  Tabbed: "#0000",
-  Vibrancy: "#0000",
+  Acrylic: "w-eff-acrylic",
+  Mica: "w-effect",
+  Tabbed: "w-effect",
+  Vibrancy: "w-effect",
 };
 
 export const themeSetup = () => {
@@ -134,22 +138,20 @@ export const themeSetup = () => {
 
   getConfig()
     .then((conf) => {
-      const themeStr = conf.theme;
-      const theme = toThemeDefault(themeStr);
-      const effectStr = conf.windowEffect;
-      const effect = toWindowEffectDefault(effectStr);
+      const effect: WindowEffect = toWindowEffectDefault(conf.windowEffect);
+      /// 亚克力跟随系统主题
+      const theme: Theme =
+        effect === "Acrylic" ? "System" : toThemeDefault(conf.theme);
       info(`use theme ${theme}, effect ${effect}`);
 
       const root = document.documentElement;
-      root.classList.remove("light", "dark", "system");
-      root.classList.add(theme);
+      root.classList.remove(...THEMES.map((s) => s.toLowerCase()));
+      root.classList.add(theme.toLowerCase());
 
-      const bg = EFFECT_BG[effect];
-      if (bg) {
-        document.documentElement.style.setProperty("--w-effect-bg", bg);
-        root.classList.add("w-effect");
-      } else {
-        root.classList.remove("w-effect");
+      const cssEff = CSS_CLASS_MAP[effect];
+      root.classList.remove(...CSS_EFF);
+      if (cssEff) {
+        root.classList.add(cssEff);
       }
 
       const fontSize = conf.fontSize;

@@ -4,7 +4,7 @@ interface Props {
 
 const IconSvgType = ({ children }: Props) => (
   <svg
-    className="size-8"
+    className="size-8 fill-current"
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
   >
