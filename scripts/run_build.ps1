@@ -2,10 +2,4 @@
 
 . "$PSScriptRoot/fnm_env_use.ps1"
 
-Push-Location $RepoRoot
-try {
-    pnpm tauri build
-}
-finally {
-    Pop-Location
-}
+pnpm tauri build
