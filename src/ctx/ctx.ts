@@ -1,6 +1,8 @@
 import { Dispatch, SetStateAction } from "react";
 
 export interface ItemData {
+  pluginId: number;
+  innerId: number;
   innerType: string;
   name: string;
   desc: string;
@@ -20,6 +22,8 @@ export interface ItemsState {
 
 const exampleActions: ItemData[] = [
   {
+    pluginId: 0,
+    innerId: 0,
     innerType: "Web",
     name: "gg",
     desc: "http://example.com",
@@ -27,6 +31,8 @@ const exampleActions: ItemData[] = [
     actionIndex: 0,
   },
   {
+    pluginId: 0,
+    innerId: 0,
     innerType: "Snip",
     name: "sss",
     desc: "qweqweqweqwewwwww =======================================================================",
@@ -34,6 +40,8 @@ const exampleActions: ItemData[] = [
     actionIndex: 0,
   },
   {
+    pluginId: 0,
+    innerId: 0,
     innerType: "Scan",
     name: "请问请问",
     desc: "dddddddddddddd",
@@ -41,6 +49,8 @@ const exampleActions: ItemData[] = [
     actionIndex: 1,
   },
   {
+    pluginId: 0,
+    innerId: 0,
     innerType: "Scan",
     name: "qqqqq",
     desc: "阿松大阿松大阿松大",
@@ -48,6 +58,8 @@ const exampleActions: ItemData[] = [
     actionIndex: 2,
   },
   {
+    pluginId: 0,
+    innerId: 0,
     innerType: "??",
     name: "zzzzzzzzzzzzzzzzz",
     desc: "xxxxxxxxxxx",
@@ -55,6 +67,8 @@ const exampleActions: ItemData[] = [
     actionIndex: 0,
   },
   {
+    pluginId: 0,
+    innerId: 0,
     innerType: "??",
     name: "zzzzzzzzzzzzzzzzz",
     desc: "xxxxxxxxxxx ---------------------------------------------------------------------------------",
@@ -63,13 +77,22 @@ const exampleActions: ItemData[] = [
   },
 ];
 
+const genItemList = (): ItemData[] => {
+  let i = -1;
+  // const list = exampleActions;
+  const list = [...exampleActions, ...exampleActions, ...exampleActions];
+  return list.map((it) => {
+    i++;
+    return { ...it, innerId: i };
+  });
+};
+
 export const ITEMS_STATE_DEFAULT: ItemsState = {
   // searched: null,
   searched: {
     inputKey: "",
     searchResult: {
-      // list: exampleActions,
-      list: [...exampleActions, ...exampleActions, ...exampleActions],
+      list: genItemList(),
     },
   },
   selection: 0,
