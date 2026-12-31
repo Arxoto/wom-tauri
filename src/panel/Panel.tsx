@@ -1,5 +1,11 @@
 import { ItemsInteraction } from "../ctx/Interaction";
-import { Box, Divider, Elastic, Static } from "../layout/Layout";
+import {
+  Box,
+  Divider,
+  DividerReverse,
+  Elastic,
+  Static,
+} from "../layout/Layout";
 import { Body } from "./Body";
 import { Drag } from "./Drag";
 import { Head } from "./Head";
@@ -19,7 +25,7 @@ export const Panel = () => {
         <Elastic>
           <Body></Body>
         </Elastic>
-        <Divider></Divider>
+        <DividerReverse></DividerReverse>
         <Static>
           <Tail></Tail>
         </Static>

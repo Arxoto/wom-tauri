@@ -29,3 +29,13 @@ export const Divider = () => {
     </div>
   );
 };
+
+export const DividerReverse = () => {
+  return (
+    <div className="w-full shrink-0">
+      <div className="h-0.5 w-full bg-transparent"></div>
+      <div className="h-px w-full bg-ds-outlinev"></div>
+      <div className="h-0.5 w-full bg-ds-surfaceh"></div>
+    </div>
+  );
+};

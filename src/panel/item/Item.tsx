@@ -46,30 +46,30 @@ export const Item = React.memo(({ selected, itemData }: Props) => {
     <div
       ref={itemRef}
       data-highlight={selected || undefined}
-      className="group relative mx-2 flex h-12 w-[clac(100%-1rem)] cursor-pointer flex-row items-center justify-center rounded-md px-2 pb-0.5 hover:bg-ds-tertiaryctn active:bg-ds-tertiaryctn-press data-highlight:bg-ds-primaryctn"
+      className="group relative mx-2 flex h-14 w-[clac(100%-1rem)] cursor-pointer flex-row items-center justify-center ds-card px-2 hover:bg-ds-tertiaryctn active:bg-ds-tertiaryctn-press data-highlight:bg-ds-primaryctn"
     >
       <div className="mr-2 h-8 w-8 shrink-0 group-hover:text-ds-ontertiaryctn group-data-highlight:text-ds-onprimaryctn">
         {iconSvg}
       </div>
       {/* min-w-0 允许压缩的比内容小; mask 内容渐隐遮罩; */}
       <div className="min-w-0 grow mask-r-from-[calc(100%-1.5em)]">
-        <div className="overflow-hidden text-xl leading-tight whitespace-nowrap group-hover:text-ds-ontertiaryctn group-data-highlight:text-ds-onprimaryctn">
+        <div className="overflow-hidden text-xl leading-tight whitespace-nowrap group-hover:text-ds-ontertiaryctn group-data-highlight:text-2xl group-data-highlight:text-ds-onprimaryctn">
           {itemData.name}
         </div>
         {selected ? (
-          <div className="overflow-hidden text-base leading-tight whitespace-nowrap group-hover:text-ds-ontertiaryctn group-data-highlight:text-ds-onprimaryctn">
+          <div className="overflow-hidden font-mono text-base leading-tight whitespace-nowrap text-ds-onsurfacev">
             {itemData.desc}
           </div>
         ) : (
           <></>
         )}
       </div>
-      <div className="shrink-0 text-2xl group-hover:text-ds-ontertiaryctn group-data-highlight:text-ds-onprimaryctn">
+      <div className="flex shrink-0 items-center justify-center text-2xl group-hover:text-ds-ontertiaryctn group-data-highlight:text-ds-onprimaryctn">
         {actionL}
         {actionEle}
         {actionR}
       </div>
-      <div className="from-ds-outlinev/30 to-ds-outlinev/30 absolute bottom-0 left-0 h-px w-full bg-linear-to-r via-transparent"></div>
+      <div className="absolute bottom-0 left-2 h-px w-[calc(100%-1rem)] bg-linear-to-r from-ds-outlinev/30 via-transparent to-ds-outlinev/30"></div>
     </div>
   );
 });

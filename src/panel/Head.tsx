@@ -29,7 +29,7 @@ export const Head = () => {
   };
 
   return (
-    <div className="flex w-full flex-row items-center justify-center">
+    <div className="justify-centerh flex w-full flex-row items-center">
       <input
         ref={inputRef}
         type="text"
@@ -38,7 +38,7 @@ export const Head = () => {
         autoCorrect="off"
         autoCapitalize="off"
         // input outline 激活时无边框
-        className="ml-4 h-12 grow rounded-lg border border-ds-outline bg-ds-secondaryctn px-2 text-3xl outline-none focus:bg-ds-secondaryctn-focus"
+        className="ml-4 h-12 grow ds-card border border-ds-outline bg-ds-secondaryctn px-2 text-3xl outline-none focus:bg-ds-secondaryctn-focus"
         onChange={(e) => changeInputTag(e.currentTarget.value)}
       ></input>
       {inputTag && <div className="pl-4 text-3xl font-bold">{inputTag}</div>}

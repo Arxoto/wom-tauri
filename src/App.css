@@ -88,6 +88,7 @@
   --m3-state-focus: 10%;
   --m3-state-press: 10%;
   --m3-state-drag: 16%;
+  --m3-round-card: 12px;
 }
 :root.dark {
   --primary: var(--dark-primary);
@@ -155,24 +156,10 @@
 
 @custom-variant m3 (&:where([data-style="m3"], [data-style="m3"] *));
 
-@utility m3-tertiaryctn-focus {
-  position: relative;
-  isolation: isolate;
-  background-color: var(--tertiaryctn);
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background-color: var(--onsecondaryctn);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 120ms ease-out;
-  }
+@utility ds-card {
+  border-radius: 8px;
   @variant m3 {
-    &:focus-visible::after {
-      opacity: var(--m3-state-focus);
-    }
+    border-radius: var(--m3-round-card);
   }
 }
 

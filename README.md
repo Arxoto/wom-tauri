@@ -36,7 +36,7 @@ cargo fmt && cargo clippy
   - `--color-*` 颜色
   - `--radius-*` 圆角
   - `--shadow-*` 阴影
-  - `--border-*` 边框
+  - `--border-*` 边框（ Tailwind CSS V4 中不支持命名空间）
   - `--blur-*` 背景模糊
 - 状态包含
   - `:focus`
