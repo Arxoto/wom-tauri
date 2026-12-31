@@ -46,19 +46,19 @@ export const Item = React.memo(({ selected, itemData }: Props) => {
     <div
       ref={itemRef}
       data-highlight={selected || undefined}
-      className="relative flex w-full flex-row items-center justify-center px-2 pb-0.5 data-highlight:bg-highlight-bg"
+      className="group relative flex w-full flex-row items-center justify-center px-2 pb-0.5 data-highlight:bg-highlight-bg"
     >
-      <div className="mr-2 shrink-0">{iconSvg}</div>
+      <div className="mr-2 shrink-0 group-data-highlight:text-highlight-fg">{iconSvg}</div>
       {/* min-w-0 允许压缩的比内容小 */}
       <div className="min-w-0 grow mask-r-from-[calc(100%-1.5em)]">
-        <div className="overflow-hidden text-xl leading-snug whitespace-nowrap">
+        <div className="overflow-hidden text-xl leading-snug whitespace-nowrap text-shadow-none group-data-highlight:text-highlight-ft group-data-highlight:text-shadow-xs group-data-highlight:text-shadow-highlight-fs">
           {itemData.name}
         </div>
-        <div className="overflow-hidden text-base leading-tight whitespace-nowrap text-minor-d">
+        <div className="overflow-hidden text-base leading-tight whitespace-nowrap text-minor-d group-data-highlight:text-highlight-fg">
           {itemData.desc}
         </div>
       </div>
-      <div className="shrink-0 text-2xl">
+      <div className="shrink-0 text-2xl group-data-highlight:text-highlight-fg">
         {actionL}
         {actionEle}
         {actionR}

@@ -16,80 +16,164 @@
   }
 }
 
-/* 语义化配色 */
-@theme {
-  --color-major-l: var(--current-major-l);
-  --color-minor-l: var(--current-minor-l);
-  --color-major-d: var(--current-major-d);
-  --color-minor-d: var(--current-minor-d);
-  --color-line-l: var(--current-line-l);
-  --color-line-d: var(--current-line-d);
-  --color-drag-tip: var(--current-drag-tip);
-  --color-highlight-bg: var(--current-highlight-bg);
+/* 语义化配色方案 */
+:root {
+  --light-primary: #675496;
+  --light-onprimary: #ffffff;
+  --light-secondary: #5d5d72;
+  --light-onsecondary: #ffffff;
+  --light-tertiary: #86468c;
+  --light-ontertiary: #ffffff;
+  --light-primaryctn: #c8b3fd;
+  --light-onprimaryctn: #4e3b7b;
+  --light-secondaryctn: #e2e0f9;
+  --light-onsecondaryctn: #444559;
+  --light-tertiaryctn: #fbaffe;
+  --light-ontertiaryctn: #6b2d72;
+  --light-surface: #fef7ff;
+  --light-surfacel: #f8f2fa;
+  --light-surfaceh: #ece6ee;
+  --light-onsurface: #1d1b20;
+  --light-onsurfacev: #49454e;
+  --light-outline: #7a757f;
+  --light-outlinev: #cac4cf;
+  --light-shadow: #000000;
+
+  --dark-primary: #675496;
+  --dark-onprimary: #ffffff;
+  --dark-secondary: #5d5d72;
+  --dark-onsecondary: #ffffff;
+  --dark-tertiary: #86468c;
+  --dark-ontertiary: #ffffff;
+  --dark-primaryctn: #c8b3fd;
+  --dark-onprimaryctn: #4e3b7b;
+  --dark-secondaryctn: #e2e0f9;
+  --dark-onsecondaryctn: #444559;
+  --dark-tertiaryctn: #fbaffe;
+  --dark-ontertiaryctn: #6b2d72;
+  --dark-surface: #fef7ff;
+  --dark-surfacel: #f8f2fa;
+  --dark-surfaceh: #ece6ee;
+  --dark-onsurface: #1d1b20;
+  --dark-onsurfacev: #49454e;
+  --dark-outline: #7a757f;
+  --dark-outlinev: #cac4cf;
+  --dark-shadow: #000000;
 }
 
-@layer base {
-  :root {
-    --userl-major-l: #f9f9f9;
-    --userl-minor-l: #f6f6f6;
-    --userl-major-d: #0f0f0f;
-    --userl-minor-d: #6a7282;
-    --userl-line-l: #e5e7eb;
-    --userl-line-d: #d1d5dc;
-    --userl-drag-tip: #fee685;
-    --userl-highlight-bg: #ffb900;
+/* 配色变量映射 */
+:root {
+  --primary: var(--light-primary);
+  --onprimary: var(--light-onprimary);
+  --secondary: var(--light-secondary);
+  --onsecondary: var(--light-onsecondary);
+  --tertiary: var(--light-tertiary);
+  --ontertiary: var(--light-ontertiary);
+  --primaryctn: var(--light-primaryctn);
+  --onprimaryctn: var(--light-onprimaryctn);
+  --secondaryctn: var(--light-secondaryctn);
+  --onsecondaryctn: var(--light-onsecondaryctn);
+  --tertiaryctn: var(--light-tertiaryctn);
+  --ontertiaryctn: var(--light-ontertiaryctn);
+  --surface: var(--light-surface);
+  --surfacel: var(--light-surfacel);
+  --surfaceh: var(--light-surfaceh);
+  --onsurface: var(--light-onsurface);
+  --onsurfacev: var(--light-onsurfacev);
+  --outline: var(--light-outline);
+  --outlinev: var(--light-outlinev);
+  --shadow: var(--light-shadow);
+}
+:root.dark {
+  --primary: var(--dark-primary);
+  --onprimary: var(--dark-onprimary);
+  --secondary: var(--dark-secondary);
+  --onsecondary: var(--dark-onsecondary);
+  --tertiary: var(--dark-tertiary);
+  --ontertiary: var(--dark-ontertiary);
+  --primaryctn: var(--dark-primaryctn);
+  --onprimaryctn: var(--dark-onprimaryctn);
+  --secondaryctn: var(--dark-secondaryctn);
+  --onsecondaryctn: var(--dark-onsecondaryctn);
+  --tertiaryctn: var(--dark-tertiaryctn);
+  --ontertiaryctn: var(--dark-ontertiaryctn);
+  --surface: var(--dark-surface);
+  --surfacel: var(--dark-surfacel);
+  --surfaceh: var(--dark-surfaceh);
+  --onsurface: var(--dark-onsurface);
+  --onsurfacev: var(--dark-onsurfacev);
+  --outline: var(--dark-outline);
+  --outlinev: var(--dark-outlinev);
+  --shadow: var(--dark-shadow);
+}
+@media (prefers-color-scheme: dark) {
+  :root.system {
+    --primary: var(--dark-primary);
+    --onprimary: var(--dark-onprimary);
+    --secondary: var(--dark-secondary);
+    --onsecondary: var(--dark-onsecondary);
+    --tertiary: var(--dark-tertiary);
+    --ontertiary: var(--dark-ontertiary);
+    --primaryctn: var(--dark-primaryctn);
+    --onprimaryctn: var(--dark-onprimaryctn);
+    --secondaryctn: var(--dark-secondaryctn);
+    --onsecondaryctn: var(--dark-onsecondaryctn);
+    --tertiaryctn: var(--dark-tertiaryctn);
+    --ontertiaryctn: var(--dark-ontertiaryctn);
+    --surface: var(--dark-surface);
+    --surfacel: var(--dark-surfacel);
+    --surfaceh: var(--dark-surfaceh);
+    --onsurface: var(--dark-onsurface);
+    --onsurfacev: var(--dark-onsurfacev);
+    --outline: var(--dark-outline);
+    --outlinev: var(--dark-outlinev);
+    --shadow: var(--dark-shadow);
+  }
+}
 
-    --userd-major-l: #1a1a1a;
-    --userd-minor-l: #606060;
-    --userd-major-d: #8d8d8d;
-    --userd-minor-d: #555a63;
-    --userd-line-l: #272729;
-    --userd-line-d: #303135;
-    --userd-drag-tip: #1c3625;
-    --userd-highlight-bg: #ffb900;
-  }
+/* 系统材质特殊配色 */
+:root {
+  --eff-surface: var(--surface);
+  --eff-surfacel: var(--surfacel);
+  --eff-surfaceh: var(--surfaceh);
+}
+:root.w-effect {
+  --eff-surface: color-mix(in oklch, var(--surface) 20%, transparent);
+  --eff-surfacel: color-mix(in oklch, var(--surfacel) 20%, transparent);
+  --eff-surfaceh: color-mix(in oklch, var(--surfaceh) 20%, transparent);
+}
+:root.w-eff-acrylic {
+  --eff-surface: color-mix(in oklch, var(--surface) 60%, transparent);
+  --eff-surfacel: color-mix(in oklch, var(--surfacel) 60%, transparent);
+  --eff-surfaceh: color-mix(in oklch, var(--surfaceh) 60%, transparent);
+}
 
-  :root {
-    --current-major-l: var(--userl-major-l);
-    --current-minor-l: var(--userl-minor-l);
-    --current-major-d: var(--userl-major-d);
-    --current-minor-d: var(--userl-minor-d);
-    --current-line-l: var(--userl-line-l);
-    --current-line-d: var(--userl-line-d);
-    --current-drag-tip: var(--userl-drag-tip);
-    --current-highlight-bg: var(--userl-highlight-bg);
-  }
-  :root.dark {
-    --current-major-l: var(--userd-major-l);
-    --current-minor-l: var(--userd-minor-l);
-    --current-major-d: var(--userd-major-d);
-    --current-minor-d: var(--userd-minor-d);
-    --current-line-l: var(--userd-line-l);
-    --current-line-d: var(--userd-line-d);
-    --current-drag-tip: var(--userd-drag-tip);
-    --current-highlight-bg: var(--userd-highlight-bg);
-  }
-  :root.w-effect {
-    --current-minor-l: #0000;
-  }
-  :root.w-eff-acrylic {
-    --current-minor-l: #fff9;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root.system {
-      --current-major-l: var(--userd-major-l);
-      --current-minor-l: var(--userd-minor-l);
-      --current-major-d: var(--userd-major-d);
-      --current-minor-d: var(--userd-minor-d);
-      --current-line-l: var(--userd-line-l);
-      --current-line-d: var(--userd-line-d);
-      --current-drag-tip: var(--userd-drag-tip);
-      --current-highlight-bg: var(--userd-highlight-bg);
-    }
-    :root.w-eff-acrylic {
-      --current-minor-l: #0009;
-    }
-  }
+/* 语义 Token */
+@theme inline {
+  --color-*: initial;
+
+  --color-ds-primary: var(--primary);
+  --color-ds-onprimary: var(--onprimary);
+  --color-ds-secondary: var(--secondary);
+  --color-ds-onsecondary: var(--onsecondary);
+  --color-ds-tertiary: var(--tertiary);
+  --color-ds-ontertiary: var(--ontertiary);
+
+  --color-ds-primaryctn: var(--primaryctn);
+  --color-ds-onprimaryctn: var(--onprimaryctn);
+  --color-ds-secondaryctn: var(--secondaryctn);
+  --color-ds-onsecondaryctn: var(--onsecondaryctn);
+  --color-ds-tertiaryctn: var(--tertiaryctn);
+  --color-ds-ontertiaryctn: var(--ontertiaryctn);
+
+  --color-ds-surface: var(--eff-surface);
+  --color-ds-surfacel: var(--eff-surfacel);
+  --color-ds-surfaceh: var(--eff-surfaceh);
+  --color-ds-onsurface: var(--onsurface);
+  --color-ds-onsurfacev: var(--onsurfacev);
+  --color-ds-outline: var(--outline);
+  --color-ds-outlinev: var(--outlinev);
+  --color-ds-shadow: var(--shadow);
 }
 
 @layer base {
@@ -101,8 +185,8 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    color: var(--color-major-d);
-    background-color: var(--color-minor-l);
+    color: var(--onprimary);
+    background-color: var(--primary);
   }
 
   /* scrollbar */
@@ -113,14 +197,14 @@
   }
   ::-webkit-scrollbar-thumb {
     border-radius: 4px;
-    background: var(--current-minor-d);
+    background: var(--onsurfacev);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--current-major-d);
+    background: var(--onsurface);
   }
   ::-webkit-scrollbar-track {
     border-radius: 4px;
-    background: var(--current-line-d);
+    background: var(--surfaceh);
   }
 
   /* Panel */
