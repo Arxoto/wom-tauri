@@ -21,6 +21,9 @@ pub struct FrontendConfig {
     /// 枚举值 [`crate::window_util::Theme`]
     #[serde(default)]
     pub theme: String,
+    /// 枚举值 `F2 / M3` 见 `common.ts`
+    #[serde(default)]
+    pub style: String,
     /// 枚举值 [`crate::window_util::WindowEffect`]
     #[serde(default)]
     pub window_effect: String,

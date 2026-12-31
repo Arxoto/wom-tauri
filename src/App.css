@@ -84,6 +84,8 @@
   --outlinev: var(--light-outlinev);
   --shadow: var(--light-shadow);
 
+  --f2-round-card: 8px;
+
   --m3-state-hover: 8%;
   --m3-state-focus: 10%;
   --m3-state-press: 10%;
@@ -154,10 +156,15 @@
   --eff-surfaceh: color-mix(in srgb, var(--surfaceh) 60%, transparent);
 }
 
+@custom-variant f2 (&:where([data-style="f2"], [data-style="f2"] *));
 @custom-variant m3 (&:where([data-style="m3"], [data-style="m3"] *));
 
 @utility ds-card {
   border-radius: 8px;
+
+  @variant f2 {
+    border-radius: var(--f2-round-card);
+  }
   @variant m3 {
     border-radius: var(--m3-round-card);
   }
@@ -209,7 +216,7 @@
   }
   body {
     color: var(--onsurface);
-    background-color: var(--surface);
+    background-color: var(--eff-surface);
   }
 
   /* scrollbar */

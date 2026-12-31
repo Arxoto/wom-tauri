@@ -100,6 +100,16 @@ const isTheme = (v: string): v is Theme =>
 
 const toThemeDefault = (v: string): Theme => (isTheme(v) ? v : "System");
 
+/** config style */
+const STYLES = ["f2", "m3"] as const;
+
+type Style = (typeof STYLES)[number];
+
+const isStyle = (v: string): v is Style =>
+  (STYLES as readonly string[]).includes(v);
+
+const toStyleDefault = (v: string): Style => (isStyle(v) ? v : "m3");
+
 /** config windowEffect */
 const WINDOW_EFFECTS = [
   "Solid",
@@ -142,7 +152,7 @@ export const themeSetup = () => {
       /// 亚克力跟随系统主题
       const theme: Theme =
         effect === "Acrylic" ? "System" : toThemeDefault(conf.theme);
-      const style = 'm3';
+      const style = toStyleDefault(conf.style);
       info(`use theme ${theme}, style ${style}, effect ${effect}`);
 
       document.documentElement.dataset.style = style;
