@@ -83,6 +83,11 @@
   --outline: var(--light-outline);
   --outlinev: var(--light-outlinev);
   --shadow: var(--light-shadow);
+
+  --m3-state-hover: 8%;
+  --m3-state-focus: 10%;
+  --m3-state-press: 10%;
+  --m3-state-drag: 16%;
 }
 :root.dark {
   --primary: var(--dark-primary);
@@ -138,17 +143,41 @@
   --eff-surfaceh: var(--surfaceh);
 }
 :root.w-effect {
-  --eff-surface: color-mix(in oklch, var(--surface) 20%, transparent);
-  --eff-surfacel: color-mix(in oklch, var(--surfacel) 20%, transparent);
-  --eff-surfaceh: color-mix(in oklch, var(--surfaceh) 20%, transparent);
+  --eff-surface: color-mix(in srgb, var(--surface) 20%, transparent);
+  --eff-surfacel: color-mix(in srgb, var(--surfacel) 20%, transparent);
+  --eff-surfaceh: color-mix(in srgb, var(--surfaceh) 20%, transparent);
 }
 :root.w-eff-acrylic {
-  --eff-surface: color-mix(in oklch, var(--surface) 60%, transparent);
-  --eff-surfacel: color-mix(in oklch, var(--surfacel) 60%, transparent);
-  --eff-surfaceh: color-mix(in oklch, var(--surfaceh) 60%, transparent);
+  --eff-surface: color-mix(in srgb, var(--surface) 60%, transparent);
+  --eff-surfacel: color-mix(in srgb, var(--surfacel) 60%, transparent);
+  --eff-surfaceh: color-mix(in srgb, var(--surfaceh) 60%, transparent);
+}
+
+@custom-variant m3 (&:where([data-style="m3"], [data-style="m3"] *));
+
+@utility m3-tertiaryctn-focus {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--tertiaryctn);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--onsecondaryctn);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease-out;
+  }
+  @variant m3 {
+    &:focus-visible::after {
+      opacity: var(--m3-state-focus);
+    }
+  }
 }
 
 /* 语义 Token */
+/* prettier-ignore */
 @theme inline {
   --color-*: initial;
 
@@ -174,6 +203,13 @@
   --color-ds-outline: var(--outline);
   --color-ds-outlinev: var(--outlinev);
   --color-ds-shadow: var(--shadow);
+  
+  --color-ds-secondaryctn-hover: color-mix(in srgb, var(--secondaryctn), var(--onsecondaryctn) var(--m3-state-hover));
+  --color-ds-secondaryctn-focus: color-mix(in srgb, var(--secondaryctn), var(--onsecondaryctn) var(--m3-state-focus));
+  --color-ds-secondaryctn-press: color-mix(in srgb, var(--secondaryctn), var(--onsecondaryctn) var(--m3-state-press));
+  --color-ds-tertiaryctn-hover: color-mix(in srgb, var(--tertiaryctn), var(--ontertiaryctn) var(--m3-state-hover));
+  --color-ds-tertiaryctn-focus: color-mix(in srgb, var(--tertiaryctn), var(--ontertiaryctn) var(--m3-state-focus));
+  --color-ds-tertiaryctn-press: color-mix(in srgb, var(--tertiaryctn), var(--ontertiaryctn) var(--m3-state-press));
 }
 
 @layer base {
@@ -185,8 +221,8 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    color: var(--onprimary);
-    background-color: var(--primary);
+    color: var(--onsurface);
+    background-color: var(--surface);
   }
 
   /* scrollbar */
@@ -197,10 +233,10 @@
   }
   ::-webkit-scrollbar-thumb {
     border-radius: 4px;
-    background: var(--onsurfacev);
+    background: var(--outlinev);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--onsurface);
+    background: var(--outline);
   }
   ::-webkit-scrollbar-track {
     border-radius: 4px;

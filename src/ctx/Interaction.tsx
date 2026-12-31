@@ -28,6 +28,16 @@ export const ItemsInteraction = ({ children }: Props) => {
   const on_key_down = useEffectEvent((event: KeyboardEvent) => {
     if (event.isComposing || event.keyCode === 229) return;
 
+    if (event.key === "Tab") {
+      if (event.shiftKey) {
+        selectPrevItem(setItemsState);
+      } else {
+        selectNextItem(setItemsState);
+      }
+      event.preventDefault();
+      return;
+    }
+
     switch (event.key) {
       case "ArrowUp":
         selectPrevItem(setItemsState);

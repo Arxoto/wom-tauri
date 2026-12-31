@@ -142,7 +142,10 @@ export const themeSetup = () => {
       /// 亚克力跟随系统主题
       const theme: Theme =
         effect === "Acrylic" ? "System" : toThemeDefault(conf.theme);
-      info(`use theme ${theme}, effect ${effect}`);
+      const style = 'm3';
+      info(`use theme ${theme}, style ${style}, effect ${effect}`);
+
+      document.documentElement.dataset.style = style;
 
       const root = document.documentElement;
       root.classList.remove(...THEMES.map((s) => s.toLowerCase()));

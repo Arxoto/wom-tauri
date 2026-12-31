@@ -25,17 +25,7 @@ export const Elastic = ({ children }: Props) => {
 export const Divider = () => {
   return (
     <div className="my-0.75 w-full shrink-0">
-      <div className="h-px w-full bg-line-l"></div>
-      <div className="h-px w-full bg-line-d"></div>
-    </div>
-  );
-};
-
-export const DividerReverse = () => {
-  return (
-    <div className="my-0.75 w-full shrink-0">
-      <div className="h-px w-full bg-line-d"></div>
-      <div className="h-px w-full bg-line-l"></div>
+      <div className="h-px w-full bg-ds-outlinev"></div>
     </div>
   );
 };
