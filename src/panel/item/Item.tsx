@@ -46,14 +46,14 @@ export const Item = React.memo(({ selected, itemData }: Props) => {
     <div
       ref={itemRef}
       data-highlight={selected || undefined}
-      className="group relative mx-2 flex h-14 w-[clac(100%-1rem)] cursor-pointer flex-row items-center justify-center ds-card px-2 hover:bg-ds-tertiaryctn active:bg-ds-tertiaryctn-press data-highlight:bg-ds-primaryctn"
+      className="group relative mx-2 flex h-14 w-[clac(100%-1rem)] cursor-pointer flex-row items-center justify-center ds-card px-2 hover:bg-ds-tertiaryctn-hover! active:bg-ds-tertiaryctn-press! data-highlight:bg-ds-primaryctn"
     >
-      <div className="mr-2 h-8 w-8 shrink-0 group-hover:text-ds-ontertiaryctn group-data-highlight:text-ds-onprimaryctn">
+      <div className="mr-2 h-8 w-8 shrink-0 group-hover:text-ds-ontertiaryctn! group-data-highlight:text-ds-onprimaryctn">
         {iconSvg}
       </div>
       {/* min-w-0 允许压缩的比内容小; mask 内容渐隐遮罩; */}
       <div className="min-w-0 grow mask-r-from-[calc(100%-1.5em)]">
-        <div className="overflow-hidden text-xl leading-tight whitespace-nowrap group-hover:text-ds-ontertiaryctn group-data-highlight:text-2xl group-data-highlight:text-ds-onprimaryctn">
+        <div className="overflow-hidden text-xl leading-tight whitespace-nowrap group-hover:text-ds-ontertiaryctn! group-data-highlight:text-2xl group-data-highlight:text-ds-onprimaryctn">
           {itemData.name}
         </div>
         {selected ? (
@@ -64,7 +64,7 @@ export const Item = React.memo(({ selected, itemData }: Props) => {
           <></>
         )}
       </div>
-      <div className="flex shrink-0 items-center justify-center text-2xl group-hover:text-ds-ontertiaryctn group-data-highlight:text-ds-onprimaryctn">
+      <div className="flex shrink-0 items-center justify-center text-2xl group-hover:text-ds-ontertiaryctn! group-data-highlight:text-ds-onprimaryctn">
         {actionL}
         {actionEle}
         {actionR}

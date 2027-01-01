@@ -52,6 +52,7 @@ cargo fmt && cargo clippy
   - 状态层
     - 正常按照 M3 的标准，聚焦时背景层上应该有半透明的状态层，正常在 web 中是通过 `::before` / `::after` 调整 opacity 实现
     - 考虑到 input 没法加伪类，因此改用 `color-mix` 混合背景色代替，并且让状态瞬时响应（动画与 opacity 性能差距较大，得不偿失）
+    - 实测 secondaryctn 本身饱和度就低，再叠加 onsecondaryctn 显得太灰了，因此修改 input 状态为改变透明度
 
 ## 初始化步骤
 

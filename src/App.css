@@ -198,9 +198,6 @@
   --color-ds-outlinev: var(--outlinev);
   --color-ds-shadow: var(--shadow);
   
-  --color-ds-secondaryctn-hover: color-mix(in srgb, var(--secondaryctn), var(--onsecondaryctn) var(--m3-state-hover));
-  --color-ds-secondaryctn-focus: color-mix(in srgb, var(--secondaryctn), var(--onsecondaryctn) var(--m3-state-focus));
-  --color-ds-secondaryctn-press: color-mix(in srgb, var(--secondaryctn), var(--onsecondaryctn) var(--m3-state-press));
   --color-ds-tertiaryctn-hover: color-mix(in srgb, var(--tertiaryctn), var(--ontertiaryctn) var(--m3-state-hover));
   --color-ds-tertiaryctn-focus: color-mix(in srgb, var(--tertiaryctn), var(--ontertiaryctn) var(--m3-state-focus));
   --color-ds-tertiaryctn-press: color-mix(in srgb, var(--tertiaryctn), var(--ontertiaryctn) var(--m3-state-press));

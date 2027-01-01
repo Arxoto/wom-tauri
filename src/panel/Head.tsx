@@ -38,7 +38,7 @@ export const Head = () => {
         autoCorrect="off"
         autoCapitalize="off"
         // input outline 激活时无边框
-        className="ml-4 h-12 grow ds-card border border-ds-outline bg-ds-secondaryctn px-2 text-3xl outline-none focus:bg-ds-secondaryctn-focus"
+        className="ml-4 h-12 grow ds-card border border-ds-outline bg-ds-secondaryctn px-2 text-3xl outline-none opacity-60 focus:opacity-80"
         onChange={(e) => changeInputTag(e.currentTarget.value)}
       ></input>
       {inputTag && <div className="pl-4 text-3xl font-bold">{inputTag}</div>}
