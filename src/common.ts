@@ -88,7 +88,7 @@ export const nearNativeSetup = () => {
 
 // #endregion
 
-// #region theme
+// #region effect_and_theme
 
 /** config theme */
 const THEMES = ["Light", "Dark", "System"] as const;
@@ -99,16 +99,6 @@ const isTheme = (v: string): v is Theme =>
   (THEMES as readonly string[]).includes(v);
 
 const toThemeDefault = (v: string): Theme => (isTheme(v) ? v : "System");
-
-/** config style */
-const STYLES = ["f2", "m3"] as const;
-
-type Style = (typeof STYLES)[number];
-
-const isStyle = (v: string): v is Style =>
-  (STYLES as readonly string[]).includes(v);
-
-const toStyleDefault = (v: string): Style => (isStyle(v) ? v : "m3");
 
 /** config windowEffect */
 const WINDOW_EFFECTS = [
@@ -130,16 +120,15 @@ const toWindowEffect = (v: unknown): WindowEffect | undefined =>
 const toWindowEffectDefault = (v: unknown): WindowEffect =>
   toWindowEffect(v) ?? "Solid";
 
-const CSS_EFF = ["w-eff-acrylic", "w-effect"] as const;
+/** config style */
+type Style = "m3" | "f2" | "gl";
 
-type CssEff = (typeof CSS_EFF)[number];
-
-const CSS_CLASS_MAP: Record<WindowEffect, CssEff | undefined> = {
-  Solid: undefined,
-  Acrylic: "w-eff-acrylic",
-  Mica: "w-effect",
-  Tabbed: "w-effect",
-  Vibrancy: "w-effect",
+const EFFECT_STYLE_MAP: Record<WindowEffect, Style> = {
+  Solid: "m3",
+  Acrylic: "gl",
+  Mica: "f2",
+  Tabbed: "f2",
+  Vibrancy: "gl",
 };
 
 export const themeSetup = () => {
@@ -152,7 +141,7 @@ export const themeSetup = () => {
       /// 亚克力跟随系统主题
       const theme: Theme =
         effect === "Acrylic" ? "System" : toThemeDefault(conf.theme);
-      const style = toStyleDefault(conf.style);
+      const style = EFFECT_STYLE_MAP[effect];
       info(`use theme ${theme}, style ${style}, effect ${effect}`);
 
       document.documentElement.dataset.style = style;
@@ -160,12 +149,6 @@ export const themeSetup = () => {
       const root = document.documentElement;
       root.classList.remove(...THEMES.map((s) => s.toLowerCase()));
       root.classList.add(theme.toLowerCase());
-
-      const cssEff = CSS_CLASS_MAP[effect];
-      root.classList.remove(...CSS_EFF);
-      if (cssEff) {
-        root.classList.add(cssEff);
-      }
 
       const fontSize = conf.fontSize;
       if (fontSize) {

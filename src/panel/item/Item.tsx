@@ -46,7 +46,7 @@ export const Item = React.memo(({ selected, itemData }: Props) => {
     <div
       ref={itemRef}
       data-highlight={selected || undefined}
-      className="group relative mx-2 flex h-14 w-[clac(100%-1rem)] cursor-pointer flex-row items-center justify-center ds-card px-2 hover:bg-ds-tertiaryctn-hover! active:bg-ds-tertiaryctn-press! data-highlight:bg-ds-primaryctn"
+      className="group relative mx-2 flex h-14 w-[clac(100%-1rem)] cursor-pointer flex-row items-center justify-center ds-round px-2 hover:ds-card hover:bg-ds-tertiaryctn-hover active:ds-card active:bg-ds-tertiaryctn-press data-highlight:ds-card data-highlight:bg-ds-primaryctn data-highlight:hover:ds-card data-highlight:hover:bg-ds-tertiaryctn-hover data-highlight:active:ds-card data-highlight:active:bg-ds-tertiaryctn-press"
     >
       <div className="mr-2 h-8 w-8 shrink-0 group-hover:text-ds-ontertiaryctn! group-data-highlight:text-ds-onprimaryctn">
         {iconSvg}

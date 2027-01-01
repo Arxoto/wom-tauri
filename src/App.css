@@ -39,6 +39,48 @@
   --light-outlinev: #cac4cf;
   --light-shadow: #000000;
 
+  --light-primary: #106ebe;
+  --light-onprimary: #fff;
+  --light-secondary: #004578;
+  --light-onsecondary: #fff;
+  --light-tertiary: #2b88d8;
+  --light-ontertiary: #fff;
+  --light-primaryctn: #fffc;
+  --light-onprimaryctn: #106ebe;
+  --light-secondaryctn: #fffc;
+  --light-onsecondaryctn: #004578;
+  --light-tertiaryctn: #fffc;
+  --light-ontertiaryctn: #2b88d8;
+  --light-surface: #0001;
+  --light-surfacel: #0001;
+  --light-surfaceh: #0001;
+  --light-onsurface: #012;
+  --light-onsurfacev: #567;
+  --light-outline: #888;
+  --light-outlinev: #999;
+  --light-shadow: #0002;
+
+  --light-primary: #106ebe;
+  --light-onprimary: #fff;
+  --light-secondary: #004578;
+  --light-onsecondary: #fff;
+  --light-tertiary: #2b88d8;
+  --light-ontertiary: #fff;
+  --light-primaryctn: #fff6;
+  --light-onprimaryctn: #106ebe;
+  --light-secondaryctn: #fff6;
+  --light-onsecondaryctn: #004578;
+  --light-tertiaryctn: #fff6;
+  --light-ontertiaryctn: #2b88d8;
+  --light-surface: #0000;
+  --light-surfacel: #0000;
+  --light-surfaceh: #0000;
+  --light-onsurface: #012;
+  --light-onsurfacev: #567;
+  --light-outline: #fff9;
+  --light-outlinev: #fff6;
+  --light-shadow: #0002;
+
   --dark-primary: #675496;
   --dark-onprimary: #ffffff;
   --dark-secondary: #5d5d72;
@@ -59,6 +101,18 @@
   --dark-outline: #7a757f;
   --dark-outlinev: #cac4cf;
   --dark-shadow: #000000;
+
+  --m3-state-hover: 8%;
+  --m3-state-focus: 10%;
+  --m3-state-press: 10%;
+  --m3-state-drag: 16%;
+  --m3-round-card: 12px;
+
+  --f2-round-card: 4px;
+  --f2-shadow-blur: 4px;
+  --f2-shadow-offset: 2px;
+
+  --gl-round-card: 12px;
 }
 
 /* 配色变量映射 */
@@ -83,14 +137,6 @@
   --outline: var(--light-outline);
   --outlinev: var(--light-outlinev);
   --shadow: var(--light-shadow);
-
-  --f2-round-card: 8px;
-
-  --m3-state-hover: 8%;
-  --m3-state-focus: 10%;
-  --m3-state-press: 10%;
-  --m3-state-drag: 16%;
-  --m3-round-card: 12px;
 }
 :root.dark {
   --primary: var(--dark-primary);
@@ -139,34 +185,44 @@
   }
 }
 
-/* 系统材质特殊配色 */
-:root {
-  --eff-surface: var(--surface);
-  --eff-surfacel: var(--surfacel);
-  --eff-surfaceh: var(--surfaceh);
-}
-:root.w-effect {
-  --eff-surface: color-mix(in srgb, var(--surface) 20%, transparent);
-  --eff-surfacel: color-mix(in srgb, var(--surfacel) 20%, transparent);
-  --eff-surfaceh: color-mix(in srgb, var(--surfaceh) 20%, transparent);
-}
-:root.w-eff-acrylic {
-  --eff-surface: color-mix(in srgb, var(--surface) 60%, transparent);
-  --eff-surfacel: color-mix(in srgb, var(--surfacel) 60%, transparent);
-  --eff-surfaceh: color-mix(in srgb, var(--surfaceh) 60%, transparent);
-}
+/* 风格化抽象 */
 
-@custom-variant f2 (&:where([data-style="f2"], [data-style="f2"] *));
 @custom-variant m3 (&:where([data-style="m3"], [data-style="m3"] *));
+@custom-variant f2 (&:where([data-style="f2"], [data-style="f2"] *));
+@custom-variant gl (&:where([data-style="gl"], [data-style="gl"] *));
 
-@utility ds-card {
+@utility ds-round {
   border-radius: 8px;
 
+  @variant m3 {
+    border-radius: var(--m3-round-card);
+  }
   @variant f2 {
     border-radius: var(--f2-round-card);
   }
+  @variant gl {
+    border-radius: var(--gl-round-card);
+  }
+}
+
+@utility ds-card {
+  box-shadow: none;
+  backdrop-filter: none;
+
   @variant m3 {
-    border-radius: var(--m3-round-card);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  @variant f2 {
+    box-shadow: var(--f2-shadow-offset) var(--f2-shadow-offset)
+      var(--f2-shadow-blur) var(--shadow);
+  }
+  @variant gl {
+    border-color: var(--outline);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
   }
 }
 
@@ -189,9 +245,9 @@
   --color-ds-tertiaryctn: var(--tertiaryctn);
   --color-ds-ontertiaryctn: var(--ontertiaryctn);
 
-  --color-ds-surface: var(--eff-surface);
-  --color-ds-surfacel: var(--eff-surfacel);
-  --color-ds-surfaceh: var(--eff-surfaceh);
+  --color-ds-surface: var(--surface);
+  --color-ds-surfacel: var(--surfacel);
+  --color-ds-surfaceh: var(--surfaceh);
   --color-ds-onsurface: var(--onsurface);
   --color-ds-onsurfacev: var(--onsurfacev);
   --color-ds-outline: var(--outline);
@@ -213,7 +269,7 @@
   }
   body {
     color: var(--onsurface);
-    background-color: var(--eff-surface);
+    background-color: var(--surface);
   }
 
   /* scrollbar */

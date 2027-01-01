@@ -24,7 +24,7 @@ export const Elastic = ({ children }: Props) => {
 /** 分割线 高度固定 */
 export const Divider = () => {
   return (
-    <div className="my-0.75 w-full shrink-0">
+    <div className="mb-0.5 w-full shrink-0">
       <div className="h-px w-full bg-ds-outlinev"></div>
     </div>
   );
