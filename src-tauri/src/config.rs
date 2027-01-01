@@ -1,10 +1,14 @@
-use std::sync::Mutex;
+use std::{path::PathBuf, sync::Mutex};
 
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Manager};
-use wom_core::runner_helper::{
-    load_config_with_default, overwrite_config_file, wom_config_json_path,
+use wom_core::{
+    launcher::LauncherRuntime,
+    runner_helper::{
+        load_config_with_default, overwrite_config_file, wom_config_json_path,
+        wom_launcher_manifest_path,
+    },
 };
 
 const PREFIX_TAG: &str = "tauri";
@@ -73,6 +77,23 @@ pub fn load_config() -> Result<Config> {
         overwrite_config_file(&config_file, &config)?;
     }
     Ok(config)
+}
+
+impl Config {
+    pub fn gen_runtime(&self) -> LauncherRuntime {
+        LauncherRuntime {
+            field_split_tag: self.field_split_tag.clone(),
+            param_placeholder_tag: self.param_placeholder_tag.clone(),
+        }
+    }
+
+    pub fn get_launcher_manifest_path(&self) -> Result<PathBuf> {
+        if self.launcher_manifest.is_empty() {
+            Ok(wom_launcher_manifest_path(PREFIX_TAG)?)
+        } else {
+            Ok(PathBuf::from(self.launcher_manifest.clone()))
+        }
+    }
 }
 
 pub struct ConfigStat(pub Mutex<Config>);

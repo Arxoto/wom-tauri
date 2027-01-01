@@ -1,13 +1,18 @@
-use tauri::Manager;
+use tauri::{Manager, async_runtime::spawn};
+use tauri_plugin_log::log::error;
+use wom_core::{plugin_impls::SysActionEx, runner_helper::create_recommend_launcher_manifest_file};
 
 use crate::{
     config::{ConfigStat, load_config},
     global_hotkey::{handler_global_hotkey, register_global_shortcut},
+    kernel::{WomKernel, WomKernelStat},
     tray_util::create_tray,
     window_util::{LABEL_MAIN, create_main_window},
 };
 
 mod config;
+
+mod kernel;
 
 mod window_util;
 
@@ -62,6 +67,25 @@ pub fn run() {
             }
         })
         .setup(move |app| {
+            let mut launcher_runtime = config.gen_runtime();
+            let manifest_path = config.get_launcher_manifest_path()?;
+            if !manifest_path.exists() {
+                create_recommend_launcher_manifest_file::<SysActionEx>(
+                    &mut launcher_runtime,
+                    &manifest_path,
+                )?;
+            }
+            let handle = app.handle().clone();
+            spawn(async move {
+                let mut wom_kernel = WomKernel::new();
+
+                if let Err(e) = wom_kernel.fill_launcher_plugin(launcher_runtime, manifest_path) {
+                    error!("load launcher_plugin failed, {e}");
+                }
+
+                handle.manage(WomKernelStat::new(wom_kernel));
+            });
+
             app.manage(ConfigStat::new(config));
 
             register_global_shortcut(app.handle())?;

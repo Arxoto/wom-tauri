@@ -29,6 +29,7 @@ tauri-plugin-opener = "2"
 tauri-plugin-global-shortcut = "2"
 tauri-plugin-clipboard-manager = "2"
 wom-core = { path = "../../wom-runtime/crates/wom-core", features = ["reveal"] }
+tokio = "1"
 
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
