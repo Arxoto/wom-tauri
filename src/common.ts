@@ -3,25 +3,44 @@ import { showMainWindowAsync, getConfig } from "./command";
 
 // #region tauri_log
 
-const loggerAattach = async () => {
+/*
+不再放在 useEffect 中使用。
+因为 react 严格模式下会连续执行两次，先两次 attach ，再触发一次 detach 。
+但是中间若有日志尝试打印，并在 detach 后才到达前端，则会引发报错（几乎必然触发）。
+代价是要求 attachConsole 必须是全局行为；对单元测试不友好；热模块替换时卸载方式与 Vite 绑定。
+*/
+if (import.meta.env.DEV) {
   // 前端控制台看到后端 rust 打印的日志
-  if (import.meta.env.DEV) {
-    const detach = await attachConsole();
-    return detach;
-  }
-  return () => {};
-};
+  const detach = await attachConsole();
+  // 热模块替换时，利用 Vite 的 HMR API 进行清理
+  import.meta.hot?.dispose(() => detach());
+}
 
-export const loggerSetup = () => {
-  let unlisten: (() => void) | undefined;
-  loggerAattach().then((detach) => {
-    unlisten = detach;
-  });
+// const loggerAattach = async () => {
+//   if (import.meta.env.DEV) {
+//     const detach = await attachConsole();
+//     return detach;
+//   }
+//   return () => {};
+// };
 
-  return () => {
-    unlisten?.();
-  };
-};
+// export const loggerSetup = () => {
+//   let unlisten: (() => void) | undefined;
+//   let cleared = false;
+
+//   loggerAattach().then((detach) => {
+//     if (cleared) {
+//       detach();
+//     } else {
+//       unlisten = detach;
+//     }
+//   });
+
+//   return () => {
+//     cleared = true;
+//     unlisten?.();
+//   };
+// };
 
 // #endregion
 
@@ -143,6 +162,7 @@ export const themeSetup = () => {
         effect === "Acrylic" ? "System" : toThemeDefault(conf.theme);
       const style = EFFECT_STYLE_MAP[effect];
       info(`use theme ${theme}, style ${style}, effect ${effect}`);
+      // console.log(`use theme ${theme}, style ${style}, effect ${effect}`);
 
       document.documentElement.dataset.style = style;
 

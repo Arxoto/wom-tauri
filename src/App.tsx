@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import "./App.css";
 import { Panel } from "./panel/Panel";
-import { loggerSetup, nearNativeSetup, themeSetup } from "./common";
+import { nearNativeSetup, themeSetup } from "./common";
 
 const App = () => {
-  useEffect(loggerSetup, []);
+  // useEffect(loggerSetup, []);
   useEffect(nearNativeSetup, []);
   useEffect(themeSetup, []);
 
