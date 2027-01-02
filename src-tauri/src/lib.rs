@@ -1,11 +1,10 @@
-use tauri::{Manager, async_runtime::spawn};
-use tauri_plugin_log::log::error;
+use tauri::Manager;
 use wom_core::{plugin_impls::SysActionEx, runner_helper::create_recommend_launcher_manifest_file};
 
 use crate::{
     config::{ConfigStat, load_config},
     global_hotkey::{handler_global_hotkey, register_global_shortcut},
-    kernel::{WomKernel, WomKernelStat},
+    kernel_cmd::wom_kernel_tauri_plugin_init,
     tray_util::create_tray,
     window_util::{LABEL_MAIN, create_main_window},
 };
@@ -13,6 +12,7 @@ use crate::{
 mod config;
 
 mod kernel;
+mod kernel_cmd;
 
 mod window_util;
 
@@ -22,6 +22,17 @@ mod tray_util;
 
 pub fn run() {
     let config = load_config().expect("load_config failed");
+    let mut launcher_runtime = config.gen_runtime();
+    let manifest_path = config
+        .get_launcher_manifest_path()
+        .expect("get manifest_path failed");
+    if !manifest_path.exists() {
+        create_recommend_launcher_manifest_file::<SysActionEx>(
+            &mut launcher_runtime,
+            &manifest_path,
+        )
+        .expect("create recommend manifest failed");
+    }
 
     let app = tauri::Builder::default()
         .plugin(
@@ -50,6 +61,10 @@ pub fn run() {
                 .with_handler(handler_global_hotkey)
                 .build(),
         )
+        .plugin(wom_kernel_tauri_plugin_init(
+            launcher_runtime,
+            manifest_path,
+        ))
         .invoke_handler(tauri::generate_handler![
             config::get_config,
             window_util::show_main_window_cmd,
@@ -67,25 +82,6 @@ pub fn run() {
             }
         })
         .setup(move |app| {
-            let mut launcher_runtime = config.gen_runtime();
-            let manifest_path = config.get_launcher_manifest_path()?;
-            if !manifest_path.exists() {
-                create_recommend_launcher_manifest_file::<SysActionEx>(
-                    &mut launcher_runtime,
-                    &manifest_path,
-                )?;
-            }
-            let handle = app.handle().clone();
-            spawn(async move {
-                let mut wom_kernel = WomKernel::new();
-
-                if let Err(e) = wom_kernel.fill_launcher_plugin(launcher_runtime, manifest_path) {
-                    error!("load launcher_plugin failed, {e}");
-                }
-
-                handle.manage(WomKernelStat::new(wom_kernel));
-            });
-
             app.manage(ConfigStat::new(config));
 
             register_global_shortcut(app.handle())?;

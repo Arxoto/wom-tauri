@@ -1,6 +1,7 @@
 import { createContext, useEffect, useEffectEvent, useState } from "react";
 import {
   ITEMS_STATE_DEFAULT,
+  ItemsState,
   selectNextAction,
   selectNextItem,
   selectPrevAction,
@@ -9,6 +10,11 @@ import {
 
 /** `useContext()` 获得状态而无需显示声明 */
 export const ItemsStateCtx = createContext(ITEMS_STATE_DEFAULT);
+
+type SetItemsState = React.Dispatch<React.SetStateAction<ItemsState>>;
+export const ItemsDispatchCtx = createContext<SetItemsState | undefined>(
+  undefined,
+);
 
 interface Props {
   children: React.ReactNode;
@@ -23,6 +29,7 @@ interface Props {
  * - 因此加上 keyCode 保底判断（即便他已经被废弃）
  */
 export const ItemsInteraction = ({ children }: Props) => {
+  // set 函数是引用稳定的，直接传给 Ctx 即可
   const [itemsState, setItemsState] = useState(ITEMS_STATE_DEFAULT);
 
   const on_key_down = useEffectEvent((event: KeyboardEvent) => {
@@ -70,5 +77,9 @@ export const ItemsInteraction = ({ children }: Props) => {
     return () => window.removeEventListener("keydown", on_key_down, true);
   }, []);
 
-  return <ItemsStateCtx value={itemsState}>{children}</ItemsStateCtx>;
+  return (
+    <ItemsStateCtx value={itemsState}>
+      <ItemsDispatchCtx value={setItemsState}>{children}</ItemsDispatchCtx>
+    </ItemsStateCtx>
+  );
 };

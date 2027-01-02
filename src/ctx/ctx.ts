@@ -1,4 +1,23 @@
 import { Dispatch, SetStateAction } from "react";
+import { PluginItemMetadataFix } from "../datatypes";
+import { genMetadata } from "../command";
+
+let pluginMetadata: PluginItemMetadataFix[][] | undefined = undefined;
+
+// todo 用【前端查询-注册监听-再次查询】的方式
+export const setupPluginMetadata = async () => {
+  if (pluginMetadata) {
+    return;
+  }
+  const md = await genMetadata();
+  if (!pluginMetadata) {
+    pluginMetadata = md;
+  }
+};
+
+export const getPluginMetadata = ():
+  ReadonlyArray<ReadonlyArray<Readonly<PluginItemMetadataFix>>> | undefined =>
+  pluginMetadata;
 
 export interface ItemData {
   pluginId: number;
